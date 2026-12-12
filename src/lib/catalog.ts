@@ -1,4 +1,4 @@
-export type PieceId = "libro" | "acrilico" | "madera" | "mensajes";
+export type PieceId = "libro" | "acrilico" | "madera";
 
 export type Piece = {
   id: PieceId;
@@ -10,7 +10,6 @@ export const pieces: Piece[] = [
   { id: "libro", cents: 900, digital: true },
   { id: "acrilico", cents: 6900, digital: false },
   { id: "madera", cents: 5900, digital: false },
-  { id: "mensajes", cents: 1600, digital: true },
 ];
 
 export function pieceById(id: string): Piece | undefined {

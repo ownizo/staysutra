@@ -10,7 +10,6 @@ const NAMES: Record<string, string> = {
   libro: "El libro",
   acrilico: "Acrílico 20×30",
   madera: "Madera 20×30",
-  mensajes: "Los mensajes",
 };
 
 function env(name: string) {
@@ -132,7 +131,7 @@ function orderFrom(meta: Record<string, string>, result: FulfillResult): HouseOr
   const items: Line[] = [];
   for (const part of meta.items.split(",")) {
     const [id, qty] = part.split(":");
-    if (id !== "libro" && id !== "acrilico" && id !== "madera" && id !== "mensajes") continue;
+    if (id !== "libro" && id !== "acrilico" && id !== "madera") continue;
     items.push({ id, qty: Number(qty) || 1 });
   }
   return {

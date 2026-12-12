@@ -48,20 +48,9 @@ function PiecePage() {
               {t.add}
             </button>
           </div>
-          {piece.id === "mensajes" ? null : <LookSwitch />}
+          <LookSwitch />
         </div>
-        {piece.id === "mensajes" ? (
-          <ul className="divide-y divide-line border-y border-line">
-            {t.messageSet.map((message) => (
-              <li key={message.title} className="py-5">
-                <p className="text-xs tracking-widest text-mute">{message.title}</p>
-                <p className="mt-3 text-sm leading-relaxed">
-                  {message.body(sample.house, sample.wifi, sample.password)}
-                </p>
-              </li>
-            ))}
-          </ul>
-        ) : piece.id === "acrilico" || piece.id === "madera" ? (
+        {piece.id === "acrilico" || piece.id === "madera" ? (
           <img
             src={`/placas/${piece.id}.jpg`}
             alt={text.name}
