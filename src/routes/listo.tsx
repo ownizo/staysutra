@@ -60,9 +60,19 @@ function Done() {
         <p className="mt-4 max-w-xl text-sm leading-relaxed text-mute">{t.doneLead}</p>
         {ship && order.address ? (
           <p className="mt-4 text-sm">
-            {t.packNote} {order.address}, {order.city}.
+            {t.packNote} {order.address}, {order.postcode} {order.city}.
           </p>
         ) : null}
+        {order.gelatoId ? (
+          <p className="mt-3 text-sm">
+            {t.gelatoOk}: {order.gelatoId}
+          </p>
+        ) : order.gelatoNote ? (
+          <p className="mt-3 text-sm">
+            {t.gelatoBad}. {order.gelatoNote}
+          </p>
+        ) : null}
+        <p className="mt-3 text-sm text-mute">{order.mailNote ? `${t.mailBad}. ${order.mailNote}` : t.mailOk}</p>
 
         <h2 className="mt-12 font-serif text-2xl">{t.book}</h2>
         <div className="mt-4">
