@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { HouseBook, PlaqueFace, VisitCover } from "@/components/book";
+import { HouseBook } from "@/components/book";
 import { Frame, useReadyShop } from "@/components/frame";
 import { LookSwitch, useLookId } from "@/components/looks";
 import { formatEuro, pieces } from "@/lib/catalog";
@@ -35,15 +35,33 @@ function Home() {
           <HouseBook copy={t} house={sample} look={look} />
         </section>
 
-        <section className="mx-auto grid max-w-5xl gap-6 px-5 pb-4 md:grid-cols-3">
+        <section className="mx-auto grid max-w-5xl gap-8 px-5 pb-8 md:grid-cols-3">
           <Link to="/pieza/$id" params={{ id: "acrilico" }}>
-            <PlaqueFace material="acrilico" look={look} house={sample} wifi={sample.wifi} password={sample.password} />
+            <img
+              src={look === "noche" ? "/placas/acrilico-noche.jpg" : "/placas/acrilico.jpg"}
+              alt="Placa de acrílico de 4 mm, sujeta a la pared con cuatro tornillos."
+              className="w-full"
+            />
+            <p className="mt-3 font-serif text-2xl">Acrílico</p>
+            <p className="text-sm text-mute">4 mm · en la pared</p>
           </Link>
           <Link to="/pieza/$id" params={{ id: "madera" }}>
-            <PlaqueFace material="madera" look={look} house={sample} wifi={sample.wifi} password={sample.password} />
+            <img
+              src={look === "noche" ? "/placas/madera-noche.jpg" : "/placas/madera.jpg"}
+              alt="Placa de contrachapado de abedul, con el canto de madera a la vista."
+              className="w-full"
+            />
+            <p className="mt-3 font-serif text-2xl">Madera</p>
+            <p className="text-sm text-mute">Abedul · el canto se ve</p>
           </Link>
           <Link to="/pieza/$id" params={{ id: "visitas" }}>
-            <VisitCover look={look} house={sample.house} city={sample.city} />
+            <img
+              src={look === "noche" ? "/placas/visitas-noche.jpg" : "/placas/visitas.jpg"}
+              alt="Libro de visitas A5, con la espiral de metal a la izquierda."
+              className="w-full"
+            />
+            <p className="mt-3 font-serif text-2xl">Libro de visitas</p>
+            <p className="text-sm text-mute">A5 · para escribir</p>
           </Link>
         </section>
 

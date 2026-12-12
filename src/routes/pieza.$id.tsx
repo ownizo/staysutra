@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { HouseBook, PlaqueFace, VisitCover } from "@/components/book";
+import { HouseBook } from "@/components/book";
 import { Frame, useReadyShop } from "@/components/frame";
 import { LookSwitch, useLookId } from "@/components/looks";
 import { formatEuro, pieceById, type PieceId } from "@/lib/catalog";
@@ -51,15 +51,25 @@ function PiecePage() {
           <LookSwitch />
         </div>
         {piece.id === "acrilico" || piece.id === "madera" ? (
-          <PlaqueFace
-            material={piece.id}
-            look={look}
-            house={sample}
-            wifi={sample.wifi}
-            password={sample.password}
+          <img
+            src={
+              piece.id === "acrilico"
+                ? look === "noche"
+                  ? "/placas/acrilico-noche.jpg"
+                  : "/placas/acrilico.jpg"
+                : look === "noche"
+                  ? "/placas/madera-noche.jpg"
+                  : "/placas/madera.jpg"
+            }
+            alt={piece.id === "acrilico" ? "Acrílico de 4 mm en la pared" : "Contrachapado de abedul"}
+            className="w-full"
           />
         ) : piece.id === "visitas" ? (
-          <VisitCover look={look} house={sample.house} city={sample.city} />
+          <img
+            src={look === "noche" ? "/placas/visitas-noche.jpg" : "/placas/visitas.jpg"}
+            alt="Libro de visitas A5 con espiral"
+            className="w-full"
+          />
         ) : (
           <HouseBook copy={t} house={sample} look={look} />
         )}
