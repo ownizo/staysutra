@@ -21,7 +21,7 @@ export const Route = createFileRoute("/api/mcp")({
             { status: 400, headers },
           );
         }
-        const response = handleMcp(body as { id?: string | number | null; method?: string });
+        const response = await handleMcp(body as { id?: string | number | null; method?: string });
         const next = new Headers(response.headers);
         for (const [key, value] of Object.entries(headers)) next.set(key, value);
         return new Response(response.body, { status: response.status, headers: next });

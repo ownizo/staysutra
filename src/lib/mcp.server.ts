@@ -2,7 +2,8 @@ import { formatEuro, pieceById, pieces, type PieceId } from "@/lib/catalog";
 import { company } from "@/lib/company";
 import { copy } from "@/lib/copy";
 import { guideBySlug, guides } from "@/lib/guides";
-import { looks } from "@/lib/looks";
+import { lookById, looks, type LookId } from "@/lib/looks";
+import type { Line } from "@/lib/store";
 
 type Rpc = {
   jsonrpc?: string;
@@ -15,7 +16,7 @@ const tools = [
   {
     name: "catalogo",
     description:
-      "Lista los productos de staysutra, con precio en euros (IVA incluido), qué es cada uno y a dónde se envía. No cobra ni crea pedidos.",
+      "Lista los productos de staysutra, con precio en euros (IVA incluido), qué es cada uno y a dónde se envía.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
   },
   {
@@ -47,6 +48,41 @@ const tools = [
     name: "empresa",
     description: "Razón social, dirección y contacto de quien vende staysutra.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
+  },
+  {
+    name: "pagar",
+    description:
+      "Crea un enlace de Stripe. No cobra. La persona abre el enlace y paga. Hace falta el email, la casa, la ciudad, la red y la contraseña. Si hay placa o libro de visitas, también el nombre, la dirección y el código postal de España.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        piezas: {
+          type: "array",
+          minItems: 1,
+          items: {
+            type: "object",
+            properties: {
+              id: { type: "string", enum: ["libro", "acrilico", "madera", "visitas"] },
+              qty: { type: "integer", minimum: 1, maximum: 9 },
+            },
+            required: ["id"],
+            additionalProperties: false,
+          },
+        },
+        email: { type: "string" },
+        house: { type: "string" },
+        city: { type: "string" },
+        wifi: { type: "string" },
+        password: { type: "string" },
+        look: { type: "string", enum: ["papel", "noche"] },
+        recipient: { type: "string" },
+        address: { type: "string" },
+        postcode: { type: "string" },
+        phone: { type: "string" },
+      },
+      required: ["piezas", "email", "house", "city", "wifi", "password"],
+      additionalProperties: false,
+    },
   },
 ];
 
@@ -110,15 +146,71 @@ function guias(args: Record<string, unknown>) {
   return { slug, title: page.title, description: page.description, paragraphs: page.paragraphs };
 }
 
+function field(args: Record<string, unknown>, key: string) {
+  return typeof args[key] === "string" ? args[key].trim() : "";
+}
+
+async function pagar(args: Record<string, unknown>) {
+  const raw = Array.isArray(args.piezas) ? args.piezas : [];
+  const items: Line[] = [];
+  for (const entry of raw) {
+    if (!entry || typeof entry !== "object") continue;
+    const id = "id" in entry ? String(entry.id) : "";
+    const piece = pieceById(id);
+    if (!piece) return { error: "Pieza desconocida" };
+    const qty = "qty" in entry ? Number(entry.qty) : 1;
+    items.push({ id: piece.id, qty: Number.isFinite(qty) ? qty : 1 });
+  }
+  if (items.length === 0) return { error: "Falta la pieza" };
+  const email = field(args, "email");
+  const house = field(args, "house");
+  const city = field(args, "city");
+  const wifi = field(args, "wifi");
+  const password = field(args, "password");
+  if (!house || !city || !wifi || !password) return { error: "Faltan la casa, la ciudad, la red o la contraseña" };
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { error: "El correo no vale" };
+  const physical = items.some((line) => pieceById(line.id)?.digital === false);
+  const recipient = field(args, "recipient");
+  const address = field(args, "address");
+  const postcode = field(args, "postcode");
+  if (physical && (!recipient || !address || !/^\d{5}$/.test(postcode))) {
+    return { error: "La placa y el libro de visitas necesitan nombre, dirección y código postal de España, de 5 cifras" };
+  }
+  const look = lookById(field(args, "look")).id;
+  const { beginCheckout } = await import("@/lib/stripe.server");
+  const result = await beginCheckout({
+    id: `SS-${Math.floor(1000 + Math.random() * 9000)}`,
+    email,
+    house,
+    city,
+    wifi,
+    password,
+    recipient,
+    address,
+    postcode,
+    phone: field(args, "phone"),
+    items,
+    total: 0,
+    origin: "https://staysutra.com",
+    look: look as LookId,
+  });
+  if ("error" in result) return { error: result.error };
+  return {
+    url: result.url,
+    note: "Este enlace no cobra solo. La persona lo abre y paga en Stripe.",
+  };
+}
+
 function call(name: string, args: Record<string, unknown>) {
   if (name === "catalogo") return catalogo();
   if (name === "pieza") return pieza(String(args.id ?? ""));
   if (name === "guias") return guias(args);
   if (name === "empresa") return company;
+  if (name === "pagar") return pagar(args);
   return undefined;
 }
 
-export function handleMcp(body: Rpc): Response {
+export async function handleMcp(body: Rpc): Promise<Response> {
   const id = body.id ?? null;
   if (body.id === undefined) return new Response(null, { status: 202 });
   if (body.method === "initialize") {
@@ -128,7 +220,7 @@ export function handleMcp(body: Rpc): Response {
       result: {
         protocolVersion: "2025-06-18",
         capabilities: { tools: { listChanged: false } },
-        serverInfo: { name: "staysutra", version: "1.0.0" },
+        serverInfo: { name: "staysutra", version: "1.0.1" },
       },
     });
   }
@@ -137,7 +229,7 @@ export function handleMcp(body: Rpc): Response {
   if (body.method === "tools/call") {
     const name = body.params?.name ?? "";
     const args = body.params?.arguments ?? {};
-    const value = call(name, args);
+    const value = await call(name, args);
     if (value === undefined) return fail(id, -32602, "Herramienta desconocida");
     if (value === null) return fail(id, -32602, "No está");
     return text(id, value);

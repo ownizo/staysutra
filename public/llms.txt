@@ -53,4 +53,4 @@ El anfitrión no compone el archivo. Elige letra negra u oscura, paga, y el text
 
 ## Para agentes
 
-- [MCP](https://staysutra.com/api/mcp): servidor remoto. Herramientas catalogo, pieza, guias y empresa. No cobra.
+- [MCP](https://staysutra.com/api/mcp): servidor remoto. Herramientas catalogo, pieza, guias, empresa y pagar. pagar devuelve el enlace de Stripe. La persona paga. El agente no cobra.
