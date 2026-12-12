@@ -13,9 +13,15 @@ export type HouseOrder = {
   city: string;
   wifi: string;
   password: string;
+  recipient: string;
   address: string;
+  postcode: string;
+  phone: string;
   items: Line[];
   total: number;
+  gelatoId: string | null;
+  gelatoNote: string | null;
+  mailNote: string | null;
 };
 
 type Shop = {
