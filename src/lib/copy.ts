@@ -49,6 +49,7 @@ type Dict = {
   postcodeBad: string;
   confirm: string;
   sending: string;
+  payWait: string;
   demo: string;
   required: string;
   emailBad: string;
@@ -108,7 +109,7 @@ const es: Dict = {
   checkout: "Escribir la casa",
   continue: "Seguir mirando",
   orderTitle: "Los datos de la casa",
-  orderLead: "El libro y los mensajes salen al correo. Si hay pack, la imprenta guarda un borrador y no imprime hasta que lo confirmes.",
+  orderLead: "El pago se hace en Stripe. El libro y los mensajes salen al correo cuando el pago está hecho. El pack, si lo hay, queda en borrador.",
   house: "Nombre de la casa",
   city: "Ciudad",
   wifi: "Nombre de la red",
@@ -120,9 +121,10 @@ const es: Dict = {
   postcode: "Código postal",
   phone: "Teléfono",
   postcodeBad: "El código postal español tiene 5 cifras.",
-  confirm: "Confirmar el pedido",
-  sending: "Enviando",
-  demo: "El anfitrión no paga aquí. El pack queda en borrador en la imprenta.",
+  confirm: "Pagar",
+  sending: "Pasando al pago",
+  payWait: "Confirmando el pago",
+  demo: "El cargo lo hace Stripe. Nada se envía antes de que el pago esté hecho.",
   required: "Hace falta este dato.",
   emailBad: "El correo no parece válido.",
   doneKicker: "Pedido",
@@ -226,7 +228,7 @@ const en: Dict = {
   checkout: "Write the house",
   continue: "Keep looking",
   orderTitle: "The house details",
-  orderLead: "The book and the messages go by email. If there is a pack, the printer keeps a draft and does not print until you confirm it.",
+  orderLead: "Payment happens on Stripe. The book and the messages go by email once it is paid. A pack, if there is one, stays as a draft.",
   house: "House name",
   city: "City",
   wifi: "Network name",
@@ -238,9 +240,10 @@ const en: Dict = {
   postcode: "Postcode",
   phone: "Phone",
   postcodeBad: "A Spanish postcode has 5 digits.",
-  confirm: "Confirm the order",
-  sending: "Sending",
-  demo: "The host is not charged here. The pack stays as a draft at the printer.",
+  confirm: "Pay",
+  sending: "Going to payment",
+  payWait: "Confirming the payment",
+  demo: "Stripe takes the payment. Nothing is sent before it is paid.",
   required: "This is needed.",
   emailBad: "That email doesn't look valid.",
   doneKicker: "Order",

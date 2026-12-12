@@ -1,16 +1,14 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { Frame, useReadyShop } from "@/components/frame";
 import { copy } from "@/lib/copy";
-import { submitOrder } from "@/lib/order";
-import { cartTotal, needsAddress, useShop, type HouseOrder } from "@/lib/store";
+import { startCheckout } from "@/lib/order";
+import { cartTotal, needsAddress } from "@/lib/store";
 
 export const Route = createFileRoute("/pedido")({ component: Checkout });
 
 function Checkout() {
-  const navigate = useNavigate();
   const { lang, lines, ready } = useReadyShop();
-  const place = useShop((s) => s.place);
   const t = copy[lang];
   const [house, setHouse] = useState("");
   const [city, setCity] = useState("");
@@ -47,7 +45,7 @@ function Checkout() {
     setError("");
     const id = `SS-${Math.floor(1000 + Math.random() * 9000)}`;
     try {
-      const result = await submitOrder({
+      const result = await startCheckout({
         data: {
           id,
           email: email.trim(),
@@ -64,25 +62,12 @@ function Checkout() {
           origin: window.location.origin,
         },
       });
-      const order: HouseOrder = {
-        id,
-        email: email.trim(),
-        house: house.trim(),
-        city: city.trim(),
-        wifi: wifi.trim(),
-        password: password.trim(),
-        recipient: recipient.trim(),
-        address: address.trim(),
-        postcode: postcode.trim(),
-        phone: phone.trim(),
-        items: lines,
-        total: cartTotal(lines),
-        gelatoId: result.gelatoId,
-        gelatoNote: result.gelatoNote,
-        mailNote: result.mailNote,
-      };
-      place(order);
-      void navigate({ to: "/listo" });
+      if ("error" in result) {
+        setError(result.error ?? t.required);
+        setSending(false);
+        return;
+      }
+      window.location.assign(result.url);
     } catch {
       setError(t.required);
       setSending(false);

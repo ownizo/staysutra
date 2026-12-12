@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as CestaRouteImport } from './routes/cesta'
 import { Route as ListoRouteImport } from './routes/listo'
 import { Route as PedidoRouteImport } from './routes/pedido'
+import { Route as ApiStripeRouteImport } from './routes/api/stripe'
 import { Route as PiezaIdRouteImport } from './routes/pieza.$id'
 import { Route as ApiPrintTokenRouteImport } from './routes/api/print/$token'
 
@@ -36,6 +37,11 @@ const PedidoRoute = PedidoRouteImport.update({
   path: '/pedido',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiStripeRoute = ApiStripeRouteImport.update({
+  id: '/api/stripe',
+  path: '/api/stripe',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PiezaIdRoute = PiezaIdRouteImport.update({
   id: '/pieza/$id',
   path: '/pieza/$id',
@@ -52,6 +58,7 @@ export interface FileRoutesByFullPath {
   '/cesta': typeof CestaRoute
   '/listo': typeof ListoRoute
   '/pedido': typeof PedidoRoute
+  '/api/stripe': typeof ApiStripeRoute
   '/pieza/$id': typeof PiezaIdRoute
   '/api/print/$token': typeof ApiPrintTokenRoute
 }
@@ -60,6 +67,7 @@ export interface FileRoutesByTo {
   '/cesta': typeof CestaRoute
   '/listo': typeof ListoRoute
   '/pedido': typeof PedidoRoute
+  '/api/stripe': typeof ApiStripeRoute
   '/pieza/$id': typeof PiezaIdRoute
   '/api/print/$token': typeof ApiPrintTokenRoute
 }
@@ -69,21 +77,36 @@ export interface FileRoutesById {
   '/cesta': typeof CestaRoute
   '/listo': typeof ListoRoute
   '/pedido': typeof PedidoRoute
+  '/api/stripe': typeof ApiStripeRoute
   '/pieza/$id': typeof PiezaIdRoute
   '/api/print/$token': typeof ApiPrintTokenRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/cesta' | '/listo' | '/pedido' | '/pieza/$id' | '/api/print/$token'
+    | '/'
+    | '/cesta'
+    | '/listo'
+    | '/pedido'
+    | '/api/stripe'
+    | '/pieza/$id'
+    | '/api/print/$token'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/cesta' | '/listo' | '/pedido' | '/pieza/$id' | '/api/print/$token'
+  to:
+    | '/'
+    | '/cesta'
+    | '/listo'
+    | '/pedido'
+    | '/api/stripe'
+    | '/pieza/$id'
+    | '/api/print/$token'
   id:
     | '__root__'
     | '/'
     | '/cesta'
     | '/listo'
     | '/pedido'
+    | '/api/stripe'
     | '/pieza/$id'
     | '/api/print/$token'
   fileRoutesById: FileRoutesById
@@ -93,6 +116,7 @@ export interface RootRouteChildren {
   CestaRoute: typeof CestaRoute
   ListoRoute: typeof ListoRoute
   PedidoRoute: typeof PedidoRoute
+  ApiStripeRoute: typeof ApiStripeRoute
   PiezaIdRoute: typeof PiezaIdRoute
   ApiPrintTokenRoute: typeof ApiPrintTokenRoute
 }
@@ -127,6 +151,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PedidoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/stripe': {
+      id: '/api/stripe'
+      path: '/api/stripe'
+      fullPath: '/api/stripe'
+      preLoaderRoute: typeof ApiStripeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/pieza/$id': {
       id: '/pieza/$id'
       path: '/pieza/$id'
@@ -149,6 +180,7 @@ const rootRouteChildren: RootRouteChildren = {
   CestaRoute: CestaRoute,
   ListoRoute: ListoRoute,
   PedidoRoute: PedidoRoute,
+  ApiStripeRoute: ApiStripeRoute,
   PiezaIdRoute: PiezaIdRoute,
   ApiPrintTokenRoute: ApiPrintTokenRoute,
 }

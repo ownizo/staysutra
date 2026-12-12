@@ -17,9 +17,16 @@ export type OrderRequest = {
   origin: string;
 };
 
-export const submitOrder = createServerFn({ method: "POST" })
+export const startCheckout = createServerFn({ method: "POST" })
   .validator((data: OrderRequest) => data)
   .handler(async ({ data }) => {
-    const { fulfill } = await import("./fulfill.server");
-    return fulfill(data);
+    const { beginCheckout } = await import("./stripe.server");
+    return beginCheckout(data);
+  });
+
+export const confirmCheckout = createServerFn({ method: "POST" })
+  .validator((data: { sessionId: string }) => data)
+  .handler(async ({ data }) => {
+    const { finishCheckout } = await import("./stripe.server");
+    return finishCheckout(data.sessionId);
   });

@@ -1,16 +1,37 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { HouseBook } from "@/components/book";
 import { Frame, useReadyShop } from "@/components/frame";
 import { copy } from "@/lib/copy";
-import { needsAddress } from "@/lib/store";
+import { confirmCheckout } from "@/lib/order";
+import { needsAddress, useShop } from "@/lib/store";
 
-export const Route = createFileRoute("/listo")({ component: Done });
+export const Route = createFileRoute("/listo")({
+  validateSearch: (search: Record<string, unknown>) => ({
+    session_id: typeof search.session_id === "string" ? search.session_id : "",
+  }),
+  component: Done,
+});
 
 function Done() {
+  const { session_id } = Route.useSearch();
   const { lang, order, ready } = useReadyShop();
+  const place = useShop((s) => s.place);
   const t = copy[lang];
   const [copied, setCopied] = useState<string | null>(null);
+  const [pending, setPending] = useState(Boolean(session_id));
+  const [payError, setPayError] = useState("");
+  const started = useRef(false);
+
+  useEffect(() => {
+    if (!session_id || started.current) return;
+    started.current = true;
+    void confirmCheckout({ data: { sessionId: session_id } }).then((result) => {
+      if ("error" in result) setPayError(result.error);
+      else place(result.order);
+      setPending(false);
+    });
+  }, [session_id, place]);
 
   async function copyText(title: string, body: string) {
     try {
@@ -21,10 +42,12 @@ function Done() {
     }
   }
 
-  if (!ready) {
+  if (!ready || pending) {
     return (
       <Frame>
-        <main className="mx-auto max-w-3xl px-5 py-12" />
+        <main className="mx-auto max-w-3xl px-5 py-12">
+          <p className="text-sm text-mute">{pending ? t.payWait : ""}</p>
+        </main>
       </Frame>
     );
   }
@@ -33,7 +56,7 @@ function Done() {
     return (
       <Frame>
         <main className="mx-auto max-w-xl px-5 py-12">
-          <h1 className="font-serif text-4xl">{t.empty}</h1>
+          <h1 className="font-serif text-4xl">{payError || t.empty}</h1>
           <Link to="/" className="mt-8 inline-flex min-h-11 items-center underline">
             {t.browse}
           </Link>
