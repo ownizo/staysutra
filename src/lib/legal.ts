@@ -18,21 +18,21 @@ const privacy: Record<Lang, { title: string; lead: string; blocks: LegalBlock[] 
       {
         h: "Qué se guarda",
         p: [
-          "El nombre de la casa, la ciudad, el nombre de la red, la contraseña, el correo y, si el pedido lleva el pack, el nombre de quien lo recibe, la dirección y el teléfono.",
+          "El nombre de la casa, la ciudad, el nombre de la red, la contraseña, el correo y, si el pedido lleva una placa, el nombre de quien lo recibe, la dirección y el teléfono.",
           "El pago lo cobra Stripe. staysutra no guarda el número de la tarjeta.",
         ],
       },
       {
         h: "Para qué",
         p: [
-          "Para escribir el libro y los mensajes, imprimir el pack y enviarlo a la vivienda, y para la factura.",
+          "Para escribir el libro y los mensajes, imprimir la placa y enviarla a la vivienda, y para la factura.",
           "La contraseña de la red solo sirve para eso. No se vende ni se usa para otra cosa.",
         ],
       },
       {
         h: "Quién más lo ve",
         p: [
-          "Stripe, para el pago. Gelato, para imprimir y enviar el pack dentro de España. Resend, para el correo del pedido. Netlify, que aloja el sitio.",
+          "Stripe, para el pago. Gelato, para imprimir y enviar la placa dentro de España. Resend, para el correo del pedido. Netlify, que aloja el sitio.",
         ],
       },
       {
@@ -65,21 +65,21 @@ const privacy: Record<Lang, { title: string; lead: string; blocks: LegalBlock[] 
       {
         h: "What is kept",
         p: [
-          "The house name, the city, the network name, the password, the email and, if the order includes the pack, the recipient, the address and the phone.",
+          "The house name, the city, the network name, the password, the email and, if the order includes a plaque, the recipient, the address and the phone.",
           "Stripe takes the payment. staysutra does not store the card number.",
         ],
       },
       {
         h: "Why",
         p: [
-          "To write the book and the messages, to print the pack and send it to the flat, and for the invoice.",
+          "To write the book and the messages, to print the plaque and send it to the flat, and for the invoice.",
           "The network password is only used for that. It is not sold and it is not used for anything else.",
         ],
       },
       {
         h: "Who else sees it",
         p: [
-          "Stripe, for payment. Gelato, to print and ship the pack inside Spain. Resend, for the order email. Netlify, which hosts the site.",
+          "Stripe, for payment. Gelato, to print and ship the plaque inside Spain. Resend, for the order email. Netlify, which hosts the site.",
         ],
       },
       {
@@ -115,8 +115,8 @@ const terms: Record<Lang, { title: string; lead: string; blocks: LegalBlock[] }>
       {
         h: "Qué se vende",
         p: [
-          "El libro y los mensajes son textos hechos con el nombre de tu casa. Llegan por correo cuando el pago está hecho.",
-          "El pack son hojas impresas con esos mismos datos. Se envían a una dirección dentro de España. El pedido de imprenta queda en borrador hasta que se confirma el envío.",
+          "El libro y los mensajes son textos hechos con el nombre de tu casa. Llegan por correo cuando el pago está hecho. El PDF cuesta 9 €.",
+          "La placa es de acrílico de 4 mm o de contrachapado de abedul de 10 mm, 20 por 30 centímetros. Se envía a una dirección dentro de España. El pedido de imprenta queda en borrador hasta que se confirma el envío.",
           "No es un alta de vivienda turística ni un asesoramiento legal.",
         ],
       },
@@ -129,8 +129,8 @@ const terms: Record<Lang, { title: string; lead: string; blocks: LegalBlock[] }>
       {
         h: "Desistimiento",
         p: [
-          "El libro, los mensajes y el pack se hacen para una casa concreta. Cuando el texto ya se ha enviado, o la hoja ya ha pasado a impresión, no cabe devolverlo: es un bien personalizado.",
-          "Si el pack sigue en borrador y aún no se ha mandado a imprimir, escribe a info@staysutra.com y se cancela.",
+          "El libro, los mensajes y la placa se hacen para una casa concreta. Cuando el texto ya se ha enviado, o la placa ya ha pasado a impresión, no cabe devolverlo: es un bien personalizado.",
+          "Si la placa sigue en borrador y aún no se ha mandado a imprimir, escribe a info@staysutra.com y se cancela.",
         ],
       },
       {
@@ -155,8 +155,8 @@ const terms: Record<Lang, { title: string; lead: string; blocks: LegalBlock[] }>
       {
         h: "What is sold",
         p: [
-          "The book and the messages are texts written with your house name. They arrive by email once the payment is done.",
-          "The pack is printed sheets with those same details. It ships to an address in Spain. The print order stays a draft until shipping is confirmed.",
+          "The book and the messages are texts written with your house name. They arrive by email once the payment is done. The PDF is €9.",
+          "The plaque is 4 mm acrylic or 10 mm birch plywood, 20 by 30 centimetres. It ships to an address in Spain. The print order stays a draft until shipping is confirmed.",
           "It is not a tourist-dwelling registration and it is not legal advice.",
         ],
       },
@@ -167,8 +167,8 @@ const terms: Record<Lang, { title: string; lead: string; blocks: LegalBlock[] }>
       {
         h: "Withdrawal",
         p: [
-          "The book, the messages and the pack are made for one specific house. Once the text has been sent, or the sheet has gone to print, it cannot be returned: it is a personalised good.",
-          "If the pack is still a draft and has not been sent to print, write to info@staysutra.com and it is cancelled.",
+          "The book, the messages and the plaque are made for one specific house. Once the text has been sent, or the plaque has gone to print, it cannot be returned: it is a personalised good.",
+          "If the plaque is still a draft and has not been sent to print, write to info@staysutra.com and it is cancelled.",
         ],
       },
       {

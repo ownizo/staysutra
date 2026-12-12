@@ -12,7 +12,7 @@ export const Route = createRootRoute({
       {
         name: "description",
         content:
-          "El libro, el pack y los mensajes para viviendas turísticas en España. El huésped lee. Tú no vuelves a explicarlo.",
+          "El PDF a 9 €. La placa de acrílico o de madera para viviendas turísticas en España.",
       },
       { name: "theme-color", content: "#F3EFE4" },
     ],

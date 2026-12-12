@@ -10,6 +10,7 @@ export type PrintCard = {
   wifi: string;
   password: string;
   look?: LookId;
+  material?: "acrilico" | "madera";
 };
 
 export type FulfillInput = {
@@ -39,18 +40,18 @@ function inkText(value: string, max = 48) {
   return value.replace(/[^\u0000-\u00ff]/g, "").slice(0, max);
 }
 
-const DEFAULT_PRODUCT = "cards_pf_a5_pt_350-gsm-coated-silk_cl_4-0_ver";
+const PRODUCTS = {
+  acrilico: "acrylic_8x12-inch-200x300-mm_4-mm_4-0_ver",
+  madera: "wood_200x300-mm-8x12-inch_lined-plywood_10-mm_hor-grain_4-0_ver",
+} as const;
 
 function env(name: string) {
   const value = process.env[name]?.trim();
   return value || undefined;
 }
 
-function packQuantity(items: Line[]) {
-  return items.reduce((sum, line) => {
-    if (line.id === "pack" || line.id === "casa") return sum + line.qty;
-    return sum;
-  }, 0);
+function physicalLines(items: Line[]) {
+  return items.filter((line): line is Line & { id: "acrilico" | "madera" } => line.id === "acrilico" || line.id === "madera");
 }
 
 function sealKey() {
@@ -90,33 +91,39 @@ export function openCard(token: string): PrintCard | null {
 
 export async function cardPdf(card: PrintCard) {
   const tone = lookById(card.look);
+  const wood = card.material === "madera" && card.look !== "noche";
   const pdf = await PDFDocument.create();
-  const page = pdf.addPage([419.53, 595.28]);
+  const mm = 72 / 25.4;
+  const width = 200 * mm;
+  const height = 300 * mm;
+  const page = pdf.addPage([width, height]);
   const serif = await pdf.embedFont(StandardFonts.TimesRoman);
   const sans = await pdf.embedFont(StandardFonts.Helvetica);
-  const ink = paint(tone.ink);
-  const mute = paint(tone.mute);
-  page.drawRectangle({ x: 0, y: 0, width: 419.53, height: 595.28, color: paint(tone.paper) });
-  page.drawRectangle({ x: 40, y: 540, width: 28, height: 1.2, color: paint(tone.rule) });
-  page.drawText("staysutra", { x: 40, y: 516, size: 12, font: serif, color: ink });
-  page.drawText(inkText(card.city, 24), { x: 280, y: 516, size: 11, font: sans, color: mute });
-  page.drawText(inkText(card.house, 22), { x: 40, y: 460, size: 28, font: serif, color: ink });
-  page.drawText("LA RED", { x: 40, y: 400, size: 9, font: sans, color: mute });
-  page.drawText(inkText(card.wifi), { x: 40, y: 378, size: 16, font: sans, color: ink });
-  page.drawText(inkText(card.password), { x: 40, y: 356, size: 16, font: sans, color: ink });
-  page.drawText("LA SALIDA", { x: 40, y: 310, size: 9, font: sans, color: mute });
+  const ground = wood ? rgb(1, 1, 1) : paint(tone.paper);
+  const ink = wood ? rgb(0.16, 0.11, 0.07) : paint(tone.ink);
+  const mute = wood ? rgb(0.45, 0.34, 0.24) : paint(tone.mute);
+  const rule = wood ? rgb(0.55, 0.27, 0.16) : paint(tone.rule);
+  page.drawRectangle({ x: 0, y: 0, width, height, color: ground });
+  page.drawRectangle({ x: 48, y: height - 70, width: 36, height: 1.4, color: rule });
+  page.drawText("staysutra", { x: 48, y: height - 100, size: 16, font: serif, color: ink });
+  page.drawText(inkText(card.city, 18), { x: width - 160, y: height - 98, size: 12, font: sans, color: mute });
+  page.drawText(inkText(card.house, 18), { x: 48, y: height - 170, size: 36, font: serif, color: ink });
+  page.drawText("LA RED", { x: 48, y: height - 230, size: 9, font: sans, color: mute });
+  page.drawText(inkText(card.wifi), { x: 48, y: height - 256, size: 18, font: sans, color: ink });
+  page.drawText(inkText(card.password), { x: 48, y: height - 280, size: 18, font: sans, color: ink });
+  page.drawText("LA SALIDA", { x: 48, y: height - 340, size: 9, font: sans, color: mute });
   page.drawText("Antes de las 11. Luces apagadas. Llaves sobre la mesa.", {
-    x: 40,
-    y: 290,
-    size: 12,
+    x: 48,
+    y: height - 366,
+    size: 13,
     font: sans,
     color: ink,
   });
-  page.drawText("LA BASURA", { x: 40, y: 246, size: 9, font: sans, color: mute });
+  page.drawText("LA BASURA", { x: 48, y: height - 426, size: 9, font: sans, color: mute });
   page.drawText("Envases al amarillo. El resto al gris. El vidrio al verde.", {
-    x: 40,
-    y: 226,
-    size: 12,
+    x: 48,
+    y: height - 452,
+    size: 13,
     font: sans,
     color: ink,
   });
@@ -191,20 +198,32 @@ function letter(input: FulfillInput) {
 async function gelatoDraft(input: FulfillInput, origin: string) {
   const key = env("GELATO_API_KEY");
   if (!key) return { id: null, note: "GELATO_API_KEY em falta" };
-  const token = sealCard({
-    house: input.house,
-    city: input.city,
-    wifi: input.wifi,
-    password: input.password,
-    look: input.look,
-  });
-  if (!token) return { id: null, note: "Não foi possível fechar o PDF." };
+  const physical = physicalLines(input.items);
+  const items = [];
+  for (const line of physical) {
+    const token = sealCard({
+      house: input.house,
+      city: input.city,
+      wifi: input.wifi,
+      password: input.password,
+      look: input.look,
+      material: line.id,
+    });
+    if (!token) return { id: null, note: "Não foi possível fechar o PDF." };
+    items.push({
+      itemReferenceId: `${input.id}-${line.id}`,
+      productUid: PRODUCTS[line.id],
+      files: [{ type: "default", url: `${origin}/api/print/${token}` }],
+      quantity: Math.max(1, Math.min(9, line.qty)),
+    });
+  }
   const { firstName, lastName } = splitName(input.recipient);
   const response = await fetch("https://order.gelatoapis.com/v4/orders", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
       "X-API-KEY": key,
+      "User-Agent": "staysutra",
     },
     body: JSON.stringify({
       orderType: "draft",
@@ -212,14 +231,7 @@ async function gelatoDraft(input: FulfillInput, origin: string) {
       customerReferenceId: input.email,
       currency: "EUR",
       shipmentMethodUid: "normal",
-      items: [
-        {
-          itemReferenceId: `${input.id}-pack`,
-          productUid: env("GELATO_PRODUCT_UID") ?? DEFAULT_PRODUCT,
-          files: [{ type: "default", url: `${origin}/api/print/${token}` }],
-          quantity: packQuantity(input.items),
-        },
-      ],
+      items,
       shippingAddress: {
         firstName,
         lastName,
@@ -244,7 +256,7 @@ export async function fulfill(input: FulfillInput): Promise<FulfillResult> {
   let gelatoId: string | null = null;
   let gelatoNote: string | null = null;
 
-  if (packQuantity(input.items) > 0) {
+  if (physicalLines(input.items).length > 0) {
     const origin = siteOrigin(input.origin);
     if (!origin) {
       gelatoNote = "Origem do site inválida.";
@@ -270,7 +282,7 @@ export async function fulfill(input: FulfillInput): Promise<FulfillResult> {
       [
         letter(input),
         "",
-        input.address ? `Pack: ${input.recipient}, ${input.address}, ${input.postcode} ${input.city}` : "Sem pack.",
+        input.address ? `Placa: ${input.recipient}, ${input.address}, ${input.postcode} ${input.city}` : "Sem placa.",
         gelatoId ? `Rascunho Gelato: ${gelatoId}` : gelatoNote ? `Gelato: ${gelatoNote}` : "",
       ]
         .filter(Boolean)

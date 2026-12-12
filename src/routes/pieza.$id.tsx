@@ -61,6 +61,12 @@ function PiecePage() {
               </li>
             ))}
           </ul>
+        ) : piece.id === "acrilico" || piece.id === "madera" ? (
+          <img
+            src={`/placas/${piece.id}.jpg`}
+            alt={text.name}
+            className="w-full"
+          />
         ) : (
           <HouseBook copy={t} house={sample} look={look} />
         )}

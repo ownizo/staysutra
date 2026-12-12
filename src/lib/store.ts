@@ -84,5 +84,5 @@ export function cartTotal(lines: Line[]) {
 }
 
 export function needsAddress(lines: Line[]) {
-  return lines.some((line) => line.id === "pack" || line.id === "casa");
+  return lines.some((line) => line.id === "acrilico" || line.id === "madera");
 }
