@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AmostraRouteImport } from './routes/amostra'
 import { Route as CestaRouteImport } from './routes/cesta'
 import { Route as ListoRouteImport } from './routes/listo'
 import { Route as PedidoRouteImport } from './routes/pedido'
@@ -20,6 +21,11 @@ import { Route as ApiPrintTokenRouteImport } from './routes/api/print/$token'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AmostraRoute = AmostraRouteImport.update({
+  id: '/amostra',
+  path: '/amostra',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CestaRoute = CestaRouteImport.update({
@@ -55,6 +61,7 @@ const ApiPrintTokenRoute = ApiPrintTokenRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/amostra': typeof AmostraRoute
   '/cesta': typeof CestaRoute
   '/listo': typeof ListoRoute
   '/pedido': typeof PedidoRoute
@@ -64,6 +71,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/amostra': typeof AmostraRoute
   '/cesta': typeof CestaRoute
   '/listo': typeof ListoRoute
   '/pedido': typeof PedidoRoute
@@ -74,6 +82,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/amostra': typeof AmostraRoute
   '/cesta': typeof CestaRoute
   '/listo': typeof ListoRoute
   '/pedido': typeof PedidoRoute
@@ -85,6 +94,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/amostra'
     | '/cesta'
     | '/listo'
     | '/pedido'
@@ -94,6 +104,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/amostra'
     | '/cesta'
     | '/listo'
     | '/pedido'
@@ -103,6 +114,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/amostra'
     | '/cesta'
     | '/listo'
     | '/pedido'
@@ -113,6 +125,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AmostraRoute: typeof AmostraRoute
   CestaRoute: typeof CestaRoute
   ListoRoute: typeof ListoRoute
   PedidoRoute: typeof PedidoRoute
@@ -128,6 +141,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/amostra': {
+      id: '/amostra'
+      path: '/amostra'
+      fullPath: '/amostra'
+      preLoaderRoute: typeof AmostraRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/cesta': {
@@ -177,6 +197,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AmostraRoute: AmostraRoute,
   CestaRoute: CestaRoute,
   ListoRoute: ListoRoute,
   PedidoRoute: PedidoRoute,
