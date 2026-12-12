@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { HouseBook } from "@/components/book";
+import { HouseBook, PlaqueFace, VisitCover } from "@/components/book";
 import { Frame, useReadyShop } from "@/components/frame";
 import { LookSwitch, useLookId } from "@/components/looks";
 import { formatEuro, pieceById, type PieceId } from "@/lib/catalog";
@@ -51,11 +51,15 @@ function PiecePage() {
           <LookSwitch />
         </div>
         {piece.id === "acrilico" || piece.id === "madera" ? (
-          <img
-            src={`/placas/${piece.id}.jpg`}
-            alt={text.name}
-            className="w-full"
+          <PlaqueFace
+            material={piece.id}
+            look={look}
+            house={sample}
+            wifi={sample.wifi}
+            password={sample.password}
           />
+        ) : piece.id === "visitas" ? (
+          <VisitCover look={look} house={sample.house} city={sample.city} />
         ) : (
           <HouseBook copy={t} house={sample} look={look} />
         )}

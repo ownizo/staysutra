@@ -84,5 +84,5 @@ export function cartTotal(lines: Line[]) {
 }
 
 export function needsAddress(lines: Line[]) {
-  return lines.some((line) => line.id === "acrilico" || line.id === "madera");
+  return lines.some((line) => pieceById(line.id)?.digital === false);
 }

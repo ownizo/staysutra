@@ -5,7 +5,7 @@ export function LookSwitch() {
   const { lang, look, setLook } = useReadyShop();
   return (
     <div className="mt-8">
-      <p className="text-xs tracking-widest text-mute">{lang === "es" ? "El papel" : "The paper"}</p>
+      <p className="text-xs tracking-widest text-mute">{lang === "es" ? "La versión" : "The version"}</p>
       <div className="mt-3 flex flex-wrap gap-2">
         {looks.map((item) => (
           <button

@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { HouseBook } from "@/components/book";
+import { HouseBook, PlaqueFace, VisitCover } from "@/components/book";
 import { Frame, useReadyShop } from "@/components/frame";
 import { LookSwitch, useLookId } from "@/components/looks";
 import { formatEuro, pieces } from "@/lib/catalog";
@@ -35,12 +35,15 @@ function Home() {
           <HouseBook copy={t} house={sample} look={look} />
         </section>
 
-        <section className="mx-auto grid max-w-5xl gap-6 px-5 pb-4 md:grid-cols-2">
+        <section className="mx-auto grid max-w-5xl gap-6 px-5 pb-4 md:grid-cols-3">
           <Link to="/pieza/$id" params={{ id: "acrilico" }}>
-            <img src="/placas/acrilico.jpg" alt="Placa de acrílico, 20 por 30 centímetros, con la red y la salida." className="w-full" />
+            <PlaqueFace material="acrilico" look={look} house={sample} wifi={sample.wifi} password={sample.password} />
           </Link>
           <Link to="/pieza/$id" params={{ id: "madera" }}>
-            <img src="/placas/madera.jpg" alt="Placa de abedul, 20 por 30 centímetros, con la red y la salida." className="w-full" />
+            <PlaqueFace material="madera" look={look} house={sample} wifi={sample.wifi} password={sample.password} />
+          </Link>
+          <Link to="/pieza/$id" params={{ id: "visitas" }}>
+            <VisitCover look={look} house={sample.house} city={sample.city} />
           </Link>
         </section>
 

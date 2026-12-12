@@ -10,7 +10,7 @@ export type PrintCard = {
   wifi: string;
   password: string;
   look?: LookId;
-  material?: "acrilico" | "madera";
+  material?: "acrilico" | "madera" | "visitas";
 };
 
 export type FulfillInput = {
@@ -43,6 +43,7 @@ function inkText(value: string, max = 48) {
 const PRODUCTS = {
   acrilico: "acrylic_8x12-inch-200x300-mm_4-mm_4-0_ver",
   madera: "wood_200x300-mm-8x12-inch_lined-plywood_10-mm_hor-grain_4-0_ver",
+  visitas: "wire-o-multi-page-brochures_pf_a5_pt_90-gsm-uncoated_cl_4-4_bt_wire-o-left_cpt_300-gsm-uncoated_ver",
 } as const;
 
 function env(name: string) {
@@ -51,7 +52,10 @@ function env(name: string) {
 }
 
 function physicalLines(items: Line[]) {
-  return items.filter((line): line is Line & { id: "acrilico" | "madera" } => line.id === "acrilico" || line.id === "madera");
+  return items.filter(
+    (line): line is Line & { id: "acrilico" | "madera" | "visitas" } =>
+      line.id === "acrilico" || line.id === "madera" || line.id === "visitas",
+  );
 }
 
 function sealKey() {
@@ -91,7 +95,8 @@ export function openCard(token: string): PrintCard | null {
 
 export async function cardPdf(card: PrintCard) {
   const tone = lookById(card.look);
-  const wood = card.material === "madera" && card.look !== "noche";
+  const wood = card.material === "madera";
+  const darkWood = wood && card.look === "noche";
   const pdf = await PDFDocument.create();
   const mm = 72 / 25.4;
   const width = 200 * mm;
@@ -99,10 +104,10 @@ export async function cardPdf(card: PrintCard) {
   const page = pdf.addPage([width, height]);
   const serif = await pdf.embedFont(StandardFonts.TimesRoman);
   const sans = await pdf.embedFont(StandardFonts.Helvetica);
-  const ground = wood ? rgb(1, 1, 1) : paint(tone.paper);
-  const ink = wood ? rgb(0.16, 0.11, 0.07) : paint(tone.ink);
-  const mute = wood ? rgb(0.45, 0.34, 0.24) : paint(tone.mute);
-  const rule = wood ? rgb(0.55, 0.27, 0.16) : paint(tone.rule);
+  const ground = darkWood ? paint(tone.paper) : wood ? rgb(1, 1, 1) : paint(tone.paper);
+  const ink = darkWood ? rgb(1, 1, 1) : wood ? paint("#1a1814") : paint(tone.ink);
+  const mute = darkWood ? rgb(1, 1, 1) : wood ? paint("#1a1814") : paint(tone.mute);
+  const rule = darkWood ? rgb(1, 1, 1) : wood ? paint("#1a1814") : paint(tone.rule);
   page.drawRectangle({ x: 0, y: 0, width, height, color: ground });
   page.drawRectangle({ x: 48, y: height - 70, width: 36, height: 1.4, color: rule });
   page.drawText("staysutra", { x: 48, y: height - 100, size: 16, font: serif, color: ink });
@@ -127,6 +132,46 @@ export async function cardPdf(card: PrintCard) {
     font: sans,
     color: ink,
   });
+  return pdf.save();
+}
+
+export async function bookPdf(card: PrintCard) {
+  const tone = lookById(card.look);
+  const pdf = await PDFDocument.create();
+  const serif = await pdf.embedFont(StandardFonts.TimesRoman);
+  const sans = await pdf.embedFont(StandardFonts.Helvetica);
+  const width = 419.53;
+  const height = 595.28;
+  const paper = paint(tone.paper);
+  const ink = paint(tone.ink);
+  const mute = paint(tone.mute);
+  const cover = (back: boolean) => {
+    const page = pdf.addPage([width, height]);
+    page.drawRectangle({ x: 0, y: 0, width, height, color: paper });
+    page.drawText("staysutra", { x: 40, y: height - 56, size: 12, font: serif, color: ink });
+    if (!back) {
+      page.drawText("Libro de visitas", { x: 40, y: height - 220, size: 11, font: sans, color: mute });
+      page.drawText(inkText(card.house, 18), { x: 40, y: height - 270, size: 32, font: serif, color: ink });
+      page.drawText(inkText(card.city, 18), { x: 40, y: height - 300, size: 12, font: sans, color: mute });
+    }
+  };
+  cover(false);
+  for (let index = 0; index < 46; index += 1) {
+    const page = pdf.addPage([width, height]);
+    page.drawRectangle({ x: 0, y: 0, width, height, color: rgb(1, 1, 1) });
+    if (index === 0) {
+      page.drawText(inkText(card.house, 22), { x: 40, y: height - 48, size: 14, font: serif, color: rgb(0.1, 0.1, 0.1) });
+    }
+    for (let y = 80; y < height - 70; y += 28) {
+      page.drawLine({
+        start: { x: 40, y },
+        end: { x: width - 40, y },
+        thickness: 0.4,
+        color: rgb(0.82, 0.8, 0.76),
+      });
+    }
+  }
+  cover(true);
   return pdf.save();
 }
 
@@ -215,6 +260,7 @@ async function gelatoDraft(input: FulfillInput, origin: string) {
       productUid: PRODUCTS[line.id],
       files: [{ type: "default", url: `${origin}/api/print/${token}` }],
       quantity: Math.max(1, Math.min(9, line.qty)),
+      ...(line.id === "visitas" ? { pageCount: 48 } : {}),
     });
   }
   const { firstName, lastName } = splitName(input.recipient);

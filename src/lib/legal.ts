@@ -116,7 +116,7 @@ const terms: Record<Lang, { title: string; lead: string; blocks: LegalBlock[] }>
         h: "Qué se vende",
         p: [
           "El libro y los mensajes son textos hechos con el nombre de tu casa. Llegan por correo cuando el pago está hecho. El PDF cuesta 9 €.",
-          "La placa es de acrílico de 4 mm o de contrachapado de abedul de 10 mm, 20 por 30 centímetros. Se envía a una dirección dentro de España. El pedido de imprenta queda en borrador hasta que se confirma el envío.",
+          "La placa es de acrílico de 4 mm o de contrachapado de abedul de 10 mm, 20 por 30 centímetros. El libro de visitas es un A5 de 48 páginas. Se envían a una dirección dentro de España. El pedido de imprenta queda en borrador hasta que se confirma el envío.",
           "No es un alta de vivienda turística ni un asesoramiento legal.",
         ],
       },
@@ -156,7 +156,7 @@ const terms: Record<Lang, { title: string; lead: string; blocks: LegalBlock[] }>
         h: "What is sold",
         p: [
           "The book and the messages are texts written with your house name. They arrive by email once the payment is done. The PDF is €9.",
-          "The plaque is 4 mm acrylic or 10 mm birch plywood, 20 by 30 centimetres. It ships to an address in Spain. The print order stays a draft until shipping is confirmed.",
+          "The plaque is 4 mm acrylic or 10 mm birch plywood, 20 by 30 centimetres. The guest book is an A5 of 48 pages. They ship to an address in Spain. The print order stays a draft until shipping is confirmed.",
           "It is not a tourist-dwelling registration and it is not legal advice.",
         ],
       },

@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Copy } from "@/lib/copy";
 import { lookById, type LookId } from "@/lib/looks";
 
@@ -51,6 +52,85 @@ export function HouseBook({ copy, house, look = "papel" }: { copy: Copy; house: 
           staysutra
         </p>
       </footer>
+    </article>
+  );
+}
+
+const birch = "linear-gradient(100deg, #f4e7d2 0%, #e7d3b4 40%, #d7be96 70%, #f7efe2 100%)";
+
+export function PlaqueFace({
+  material,
+  look = "papel",
+  house,
+  city,
+  wifi,
+  password,
+}: {
+  material: "acrilico" | "madera";
+  look?: LookId;
+  house: HouseCard;
+  city?: string;
+  wifi: string;
+  password: string;
+}) {
+  const tone = lookById(look);
+  const wood = material === "madera";
+  const darkWood = wood && look === "noche";
+  const letter: CSSProperties = darkWood
+    ? { backgroundImage: birch, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }
+    : { color: wood ? "#1a1814" : tone.ink };
+  return (
+    <article
+      className="flex aspect-[2/3] flex-col border p-8"
+      style={{
+        background: wood && look !== "noche" ? birch : tone.paper,
+        color: wood && !darkWood ? "#1a1814" : tone.ink,
+        borderColor: tone.line,
+      }}
+    >
+      <p className="font-serif text-sm" style={letter}>
+        staysutra
+      </p>
+      <p className="mt-2 text-right text-sm" style={letter}>
+        {house.city || city}
+      </p>
+      <h3 className="mt-10 font-serif text-5xl leading-none tracking-tight" style={letter}>
+        {house.house}
+      </h3>
+      <p className="mt-10 text-xs tracking-widest" style={letter}>
+        LA RED
+      </p>
+      <p className="mt-2 text-lg" style={letter}>
+        {wifi}
+      </p>
+      <p className="text-lg tabular-nums" style={letter}>
+        {password}
+      </p>
+      <p className="mt-8 text-xs tracking-widest" style={letter}>
+        LA SALIDA
+      </p>
+      <p className="mt-2 text-sm" style={letter}>
+        Antes de las 11. Luces apagadas. Llaves sobre la mesa.
+      </p>
+    </article>
+  );
+}
+
+export function VisitCover({ look = "papel", house, city }: { look?: LookId; house: string; city: string }) {
+  const tone = lookById(look);
+  return (
+    <article
+      className="flex aspect-[148/210] flex-col border p-8"
+      style={{ background: tone.paper, color: tone.ink, borderColor: tone.line }}
+    >
+      <p className="font-serif text-sm">staysutra</p>
+      <p className="mt-16 text-xs tracking-widest" style={{ color: tone.mute }}>
+        Libro de visitas
+      </p>
+      <h3 className="mt-4 font-serif text-5xl leading-none tracking-tight">{house}</h3>
+      <p className="mt-6 text-sm" style={{ color: tone.mute }}>
+        {city}
+      </p>
     </article>
   );
 }

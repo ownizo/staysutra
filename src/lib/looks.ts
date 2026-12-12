@@ -1,4 +1,4 @@
-export type LookId = "papel" | "noche" | "cal";
+export type LookId = "papel" | "noche";
 
 export type Look = {
   id: LookId;
@@ -15,36 +15,31 @@ export type Look = {
 export const looks: Look[] = [
   {
     id: "papel",
-    es: "Papel",
-    en: "Paper",
-    note: { es: "Crema, la de siempre.", en: "Cream, the usual one." },
+    es: "Letra negra",
+    en: "Black letter",
+    note: {
+      es: "Letra negra sobre claro. En la madera, el fondo es el abedul.",
+      en: "Black letter on a light ground. On wood, the ground is the birch.",
+    },
     paper: "#f3efe4",
     ink: "#1a1814",
     mute: "#6e675e",
     line: "#ddd6c8",
-    rule: "#24312b",
+    rule: "#1a1814",
   },
   {
     id: "noche",
-    es: "Noche",
-    en: "Night",
-    note: { es: "Oscura, para casas ya oscuras.", en: "Dark, for houses that already are." },
+    es: "Oscura",
+    en: "Dark",
+    note: {
+      es: "En el acrílico, letra crema. En la madera, la letra no se imprime: es el abedul.",
+      en: "On acrylic, cream lettering. On wood, the letter is not printed: it is the birch.",
+    },
     paper: "#1c1b19",
     ink: "#f3efe4",
     mute: "#a39c92",
     line: "#3a3834",
-    rule: "#c4b8a4",
-  },
-  {
-    id: "cal",
-    es: "Cal",
-    en: "Limewash",
-    note: { es: "Blanca, con una línea de barro. La que mejor queda junto al mar.", en: "White, with a clay line. The one that sits best by the sea." },
-    paper: "#f7f1e6",
-    ink: "#3d241c",
-    mute: "#8d6f62",
-    line: "#e4d3c4",
-    rule: "#b85c38",
+    rule: "#f3efe4",
   },
 ];
 
