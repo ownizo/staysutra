@@ -3,6 +3,8 @@ import { pieceById } from "@/lib/catalog";
 import { fulfill, type FulfillInput, type FulfillResult } from "@/lib/fulfill.server";
 import type { HouseOrder, Line } from "@/lib/store";
 
+const IVA_INCLUSIVE = "txr_1UGCZJHFqsWIut8WYdgbBNLt";
+
 const NAMES: Record<string, string> = {
   libro: "El libro",
   pack: "El pack",
@@ -95,6 +97,8 @@ export async function beginCheckout(input: FulfillInput) {
     body.set(`line_items[${index}][quantity]`, String(line.qty));
     body.set(`line_items[${index}][price_data][currency]`, "eur");
     body.set(`line_items[${index}][price_data][unit_amount]`, String(line.cents));
+    body.set(`line_items[${index}][price_data][tax_behavior]`, "inclusive");
+    body.set(`line_items[${index}][tax_rates][0]`, IVA_INCLUSIVE);
     body.set(`line_items[${index}][price_data][product_data][name]`, NAMES[line.id] ?? line.id);
   });
   const meta: Record<string, string> = {
