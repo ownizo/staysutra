@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.ownizo/staysutra",
+  "name": "com.staysutra/staysutra",
   "title": "staysutra",
   "description": "Catálogo de staysutra: el PDF, la placa de acrílico, la de madera y el libro de visitas para anfitriones en España. Lee precios y guías. No cobra.",
   "repository": {
