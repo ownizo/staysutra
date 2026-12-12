@@ -99,7 +99,7 @@ function Done() {
 
         <h2 className="mt-12 font-serif text-2xl">{t.book}</h2>
         <div className="mt-4">
-          <HouseBook copy={t} house={house} />
+          <HouseBook copy={t} house={house} look={order.look} />
         </div>
 
         <h2 className="mt-12 font-serif text-2xl">{t.messages}</h2>

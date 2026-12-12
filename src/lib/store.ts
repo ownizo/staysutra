@@ -2,6 +2,7 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import type { PieceId } from "@/lib/catalog";
 import { pieceById } from "@/lib/catalog";
+import type { LookId } from "@/lib/looks";
 import type { Lang } from "@/lib/copy";
 
 export type Line = { id: PieceId; qty: number };
@@ -22,13 +23,16 @@ export type HouseOrder = {
   gelatoId: string | null;
   gelatoNote: string | null;
   mailNote: string | null;
+  look: LookId;
 };
 
 type Shop = {
   lang: Lang;
+  look: LookId;
   lines: Line[];
   order: HouseOrder | null;
   setLang: (lang: Lang) => void;
+  setLook: (look: LookId) => void;
   add: (id: PieceId) => void;
   setQty: (id: PieceId, qty: number) => void;
   remove: (id: PieceId) => void;
@@ -40,9 +44,11 @@ export const useShop = create<Shop>()(
   persist(
     (set) => ({
       lang: "es",
+      look: "papel",
       lines: [],
       order: null,
       setLang: (lang) => set({ lang }),
+      setLook: (look) => set({ look }),
       add: (id) =>
         set((state) => {
           const found = state.lines.find((line) => line.id === id);

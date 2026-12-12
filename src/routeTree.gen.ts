@@ -12,9 +12,13 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AmostraRouteImport } from './routes/amostra'
 import { Route as CestaRouteImport } from './routes/cesta'
+import { Route as CondicionesRouteImport } from './routes/condiciones'
+import { Route as GuiasRouteImport } from './routes/guias'
 import { Route as ListoRouteImport } from './routes/listo'
 import { Route as PedidoRouteImport } from './routes/pedido'
+import { Route as PrivacidadRouteImport } from './routes/privacidad'
 import { Route as ApiStripeRouteImport } from './routes/api/stripe'
+import { Route as GuiasSlugRouteImport } from './routes/guias.$slug'
 import { Route as PiezaIdRouteImport } from './routes/pieza.$id'
 import { Route as ApiPrintTokenRouteImport } from './routes/api/print/$token'
 
@@ -33,6 +37,16 @@ const CestaRoute = CestaRouteImport.update({
   path: '/cesta',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CondicionesRoute = CondicionesRouteImport.update({
+  id: '/condiciones',
+  path: '/condiciones',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuiasRoute = GuiasRouteImport.update({
+  id: '/guias',
+  path: '/guias',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ListoRoute = ListoRouteImport.update({
   id: '/listo',
   path: '/listo',
@@ -43,10 +57,20 @@ const PedidoRoute = PedidoRouteImport.update({
   path: '/pedido',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacidadRoute = PrivacidadRouteImport.update({
+  id: '/privacidad',
+  path: '/privacidad',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiStripeRoute = ApiStripeRouteImport.update({
   id: '/api/stripe',
   path: '/api/stripe',
   getParentRoute: () => rootRouteImport,
+} as any)
+const GuiasSlugRoute = GuiasSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => GuiasRoute,
 } as any)
 const PiezaIdRoute = PiezaIdRouteImport.update({
   id: '/pieza/$id',
@@ -63,9 +87,13 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/amostra': typeof AmostraRoute
   '/cesta': typeof CestaRoute
+  '/condiciones': typeof CondicionesRoute
+  '/guias': typeof GuiasRouteWithChildren
   '/listo': typeof ListoRoute
   '/pedido': typeof PedidoRoute
+  '/privacidad': typeof PrivacidadRoute
   '/api/stripe': typeof ApiStripeRoute
+  '/guias/$slug': typeof GuiasSlugRoute
   '/pieza/$id': typeof PiezaIdRoute
   '/api/print/$token': typeof ApiPrintTokenRoute
 }
@@ -73,9 +101,13 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/amostra': typeof AmostraRoute
   '/cesta': typeof CestaRoute
+  '/condiciones': typeof CondicionesRoute
+  '/guias': typeof GuiasRouteWithChildren
   '/listo': typeof ListoRoute
   '/pedido': typeof PedidoRoute
+  '/privacidad': typeof PrivacidadRoute
   '/api/stripe': typeof ApiStripeRoute
+  '/guias/$slug': typeof GuiasSlugRoute
   '/pieza/$id': typeof PiezaIdRoute
   '/api/print/$token': typeof ApiPrintTokenRoute
 }
@@ -84,9 +116,13 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/amostra': typeof AmostraRoute
   '/cesta': typeof CestaRoute
+  '/condiciones': typeof CondicionesRoute
+  '/guias': typeof GuiasRouteWithChildren
   '/listo': typeof ListoRoute
   '/pedido': typeof PedidoRoute
+  '/privacidad': typeof PrivacidadRoute
   '/api/stripe': typeof ApiStripeRoute
+  '/guias/$slug': typeof GuiasSlugRoute
   '/pieza/$id': typeof PiezaIdRoute
   '/api/print/$token': typeof ApiPrintTokenRoute
 }
@@ -96,9 +132,13 @@ export interface FileRouteTypes {
     | '/'
     | '/amostra'
     | '/cesta'
+    | '/condiciones'
+    | '/guias'
     | '/listo'
     | '/pedido'
+    | '/privacidad'
     | '/api/stripe'
+    | '/guias/$slug'
     | '/pieza/$id'
     | '/api/print/$token'
   fileRoutesByTo: FileRoutesByTo
@@ -106,9 +146,13 @@ export interface FileRouteTypes {
     | '/'
     | '/amostra'
     | '/cesta'
+    | '/condiciones'
+    | '/guias'
     | '/listo'
     | '/pedido'
+    | '/privacidad'
     | '/api/stripe'
+    | '/guias/$slug'
     | '/pieza/$id'
     | '/api/print/$token'
   id:
@@ -116,9 +160,13 @@ export interface FileRouteTypes {
     | '/'
     | '/amostra'
     | '/cesta'
+    | '/condiciones'
+    | '/guias'
     | '/listo'
     | '/pedido'
+    | '/privacidad'
     | '/api/stripe'
+    | '/guias/$slug'
     | '/pieza/$id'
     | '/api/print/$token'
   fileRoutesById: FileRoutesById
@@ -127,8 +175,11 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AmostraRoute: typeof AmostraRoute
   CestaRoute: typeof CestaRoute
+  CondicionesRoute: typeof CondicionesRoute
+  GuiasRoute: typeof GuiasRouteWithChildren
   ListoRoute: typeof ListoRoute
   PedidoRoute: typeof PedidoRoute
+  PrivacidadRoute: typeof PrivacidadRoute
   ApiStripeRoute: typeof ApiStripeRoute
   PiezaIdRoute: typeof PiezaIdRoute
   ApiPrintTokenRoute: typeof ApiPrintTokenRoute
@@ -157,6 +208,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CestaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/condiciones': {
+      id: '/condiciones'
+      path: '/condiciones'
+      fullPath: '/condiciones'
+      preLoaderRoute: typeof CondicionesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guias': {
+      id: '/guias'
+      path: '/guias'
+      fullPath: '/guias'
+      preLoaderRoute: typeof GuiasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/listo': {
       id: '/listo'
       path: '/listo'
@@ -171,12 +236,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PedidoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacidad': {
+      id: '/privacidad'
+      path: '/privacidad'
+      fullPath: '/privacidad'
+      preLoaderRoute: typeof PrivacidadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/stripe': {
       id: '/api/stripe'
       path: '/api/stripe'
       fullPath: '/api/stripe'
       preLoaderRoute: typeof ApiStripeRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/guias/$slug': {
+      id: '/guias/$slug'
+      path: '/$slug'
+      fullPath: '/guias/$slug'
+      preLoaderRoute: typeof GuiasSlugRouteImport
+      parentRoute: typeof GuiasRoute
     }
     '/pieza/$id': {
       id: '/pieza/$id'
@@ -195,12 +274,25 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface GuiasRouteChildren {
+  GuiasSlugRoute: typeof GuiasSlugRoute
+}
+
+const GuiasRouteChildren: GuiasRouteChildren = {
+  GuiasSlugRoute: GuiasSlugRoute,
+}
+
+const GuiasRouteWithChildren = GuiasRoute._addFileChildren(GuiasRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AmostraRoute: AmostraRoute,
   CestaRoute: CestaRoute,
+  CondicionesRoute: CondicionesRoute,
+  GuiasRoute: GuiasRouteWithChildren,
   ListoRoute: ListoRoute,
   PedidoRoute: PedidoRoute,
+  PrivacidadRoute: PrivacidadRoute,
   ApiStripeRoute: ApiStripeRoute,
   PiezaIdRoute: PiezaIdRoute,
   ApiPrintTokenRoute: ApiPrintTokenRoute,

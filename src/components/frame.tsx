@@ -42,7 +42,12 @@ export function Frame({ children }: { children: ReactNode }) {
       <footer className="border-t border-line">
         <div className="mx-auto flex max-w-5xl flex-col gap-3 px-5 py-8 text-sm text-mute sm:flex-row sm:items-end sm:justify-between">
           <p className="max-w-sm leading-relaxed">{t.footer}</p>
-          <p className="font-serif tracking-wide text-ink">Stay Sutra</p>
+          <nav className="flex flex-wrap gap-x-4 gap-y-2">
+            <Link to="/guias">{lang === "es" ? "Guías" : "Guides"}</Link>
+            <Link to="/privacidad">{lang === "es" ? "Privacidad" : "Privacy"}</Link>
+            <Link to="/condiciones">{lang === "es" ? "Condiciones" : "Terms"}</Link>
+          </nav>
+          <p className="font-serif text-ink">staysutra</p>
         </div>
       </footer>
     </div>

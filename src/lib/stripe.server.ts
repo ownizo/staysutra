@@ -1,6 +1,7 @@
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { pieceById } from "@/lib/catalog";
 import { fulfill, type FulfillInput, type FulfillResult } from "@/lib/fulfill.server";
+import { lookById } from "@/lib/looks";
 import type { HouseOrder, Line } from "@/lib/store";
 
 const IVA_INCLUSIVE = "txr_1UGCZJHFqsWIut8WYdgbBNLt";
@@ -99,7 +100,7 @@ export async function beginCheckout(input: FulfillInput) {
     body.set(`line_items[${index}][price_data][unit_amount]`, String(line.cents));
     body.set(`line_items[${index}][price_data][tax_behavior]`, "inclusive");
     body.set(`line_items[${index}][tax_rates][0]`, IVA_INCLUSIVE);
-    body.set(`line_items[${index}][price_data][product_data][name]`, NAMES[line.id] ?? line.id);
+    body.set(`line_items[${index}][price_data][product_data][name]`, `${NAMES[line.id] ?? line.id} · ${lookById(input.look).es}`);
   });
   const meta: Record<string, string> = {
     id: clip(input.id, 40),
@@ -114,6 +115,7 @@ export async function beginCheckout(input: FulfillInput) {
     phone: clip(input.phone, 30),
     items: lines.map((line) => `${line.id}:${line.qty}`).join(","),
     total: String(lines.reduce((sum, line) => sum + line.cents * line.qty, 0)),
+    look: lookById(input.look).id,
   };
   for (const [key, value] of Object.entries(meta)) body.set(`metadata[${key}]`, value);
 
@@ -149,6 +151,7 @@ function orderFrom(meta: Record<string, string>, result: FulfillResult): HouseOr
     gelatoId: result.gelatoId,
     gelatoNote: result.gelatoNote,
     mailNote: result.mailNote,
+    look: lookById(meta.look).id,
   };
 }
 
@@ -228,6 +231,7 @@ export async function finishCheckout(sessionId: string): Promise<{ order: HouseO
     items: orderFrom(meta, { gelatoId: null, gelatoNote: null, mailNote: null }).items,
     total: Number(meta.total) || 0,
     origin: env("URL") ?? "https://staysutra.com",
+    look: lookById(meta.look).id,
   };
   const result = await fulfill(input);
   try {

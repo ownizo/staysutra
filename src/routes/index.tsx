@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { HouseBook } from "@/components/book";
 import { Frame, useReadyShop } from "@/components/frame";
+import { LookSwitch, useLookId } from "@/components/looks";
 import { formatEuro, pieces } from "@/lib/catalog";
 import { copy } from "@/lib/copy";
 import { useShop } from "@/lib/store";
@@ -11,6 +12,7 @@ function Home() {
   const { lang } = useReadyShop();
   const add = useShop((s) => s.add);
   const t = copy[lang];
+  const look = useLookId();
   const sample = {
     house: t.sampleHouse,
     city: t.sampleCity,
@@ -28,8 +30,9 @@ function Home() {
             </h1>
             <p className="mt-6 max-w-md text-lg leading-relaxed text-ink">{t.heroLead}</p>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-mute">{t.heroNote}</p>
+            <LookSwitch />
           </div>
-          <HouseBook copy={t} house={sample} />
+          <HouseBook copy={t} house={sample} look={look} />
         </section>
 
         <section className="border-t border-line">

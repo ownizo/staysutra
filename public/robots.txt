@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /pedido
+Disallow: /listo
+
+Sitemap: https://staysutra.com/sitemap.xml

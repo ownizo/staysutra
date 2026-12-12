@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { Frame, useReadyShop } from "@/components/frame";
+import { LookSwitch } from "@/components/looks";
 import { copy } from "@/lib/copy";
 import { startCheckout } from "@/lib/order";
 import { cartTotal, needsAddress } from "@/lib/store";
@@ -8,7 +9,7 @@ import { cartTotal, needsAddress } from "@/lib/store";
 export const Route = createFileRoute("/pedido")({ component: Checkout });
 
 function Checkout() {
-  const { lang, lines, ready } = useReadyShop();
+  const { lang, lines, look, ready } = useReadyShop();
   const t = copy[lang];
   const [house, setHouse] = useState("");
   const [city, setCity] = useState("");
@@ -60,6 +61,7 @@ function Checkout() {
           items: lines,
           total: cartTotal(lines),
           origin: window.location.origin,
+          look,
         },
       });
       if ("error" in result) {
@@ -92,6 +94,7 @@ function Checkout() {
       <main className="mx-auto max-w-xl px-5 py-12">
         <h1 className="font-serif text-5xl tracking-tight">{t.orderTitle}</h1>
         <p className="mt-4 text-sm leading-relaxed text-mute">{t.orderLead}</p>
+        <LookSwitch />
         <form onSubmit={(event) => void submit(event)} className="mt-10 grid gap-5">
           <Field label={t.house} value={house} onChange={setHouse} />
           <Field label={t.city} value={city} onChange={setCity} />

@@ -81,7 +81,7 @@ type Dict = {
 };
 
 const es: Dict = {
-  mark: "Stay Sutra",
+  mark: "staysutra",
   pieces: "Las piezas",
   cart: "Cesta",
   heroTitle: "La casa se explica sola.",
@@ -149,7 +149,7 @@ const es: Dict = {
   wasteBody: "Envases al contenedor amarillo. El resto, al gris. El vidrio, al verde.",
   departure: "La salida",
   departureBody: "Antes de las 11. Luces apagadas. Llaves sobre la mesa.",
-  footer: "Stay Sutra. Materiales de la casa, listos antes de que llegue el huésped.",
+  footer: "staysutra. Materiales de la casa, listos antes de que llegue el huésped.",
   piece: {
     libro: {
       name: "El libro",
@@ -200,7 +200,7 @@ const es: Dict = {
 };
 
 const en: Dict = {
-  mark: "Stay Sutra",
+  mark: "staysutra",
   pieces: "The pieces",
   cart: "Basket",
   heroTitle: "The house explains itself.",
@@ -268,7 +268,7 @@ const en: Dict = {
   wasteBody: "Packaging in the yellow bin. The rest in the grey. Glass in the green.",
   departure: "Leaving",
   departureBody: "Before 11. Lights off. Keys on the table.",
-  footer: "Stay Sutra. House materials, ready before the guest arrives.",
+  footer: "staysutra. House materials, ready before the guest arrives.",
   piece: {
     libro: {
       name: "The book",

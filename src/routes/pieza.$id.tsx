@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { HouseBook } from "@/components/book";
 import { Frame, useReadyShop } from "@/components/frame";
+import { LookSwitch, useLookId } from "@/components/looks";
 import { formatEuro, pieceById, type PieceId } from "@/lib/catalog";
 import { copy } from "@/lib/copy";
 import { useShop } from "@/lib/store";
@@ -17,6 +18,7 @@ export const Route = createFileRoute("/pieza/$id")({
 function PiecePage() {
   const { id } = Route.useLoaderData();
   const { lang } = useReadyShop();
+  const look = useLookId();
   const add = useShop((s) => s.add);
   const t = copy[lang];
   const piece = pieceById(id);
@@ -46,6 +48,7 @@ function PiecePage() {
               {t.add}
             </button>
           </div>
+          {piece.id === "mensajes" ? null : <LookSwitch />}
         </div>
         {piece.id === "mensajes" ? (
           <ul className="divide-y divide-line border-y border-line">
@@ -59,7 +62,7 @@ function PiecePage() {
             ))}
           </ul>
         ) : (
-          <HouseBook copy={t} house={sample} />
+          <HouseBook copy={t} house={sample} look={look} />
         )}
       </main>
     </Frame>

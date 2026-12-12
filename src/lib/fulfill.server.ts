@@ -2,12 +2,14 @@ import { createCipheriv, createDecipheriv, createHash, randomBytes } from "node:
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 import type { Line } from "@/lib/store";
 import { copy } from "@/lib/copy";
+import { lookById, type LookId } from "@/lib/looks";
 
 export type PrintCard = {
   house: string;
   city: string;
   wifi: string;
   password: string;
+  look?: LookId;
 };
 
 export type FulfillInput = {
@@ -24,6 +26,7 @@ export type FulfillInput = {
   items: Line[];
   total: number;
   origin: string;
+  look: LookId;
 };
 
 export type FulfillResult = {
@@ -86,35 +89,47 @@ export function openCard(token: string): PrintCard | null {
 }
 
 export async function cardPdf(card: PrintCard) {
+  const tone = lookById(card.look);
   const pdf = await PDFDocument.create();
   const page = pdf.addPage([419.53, 595.28]);
   const serif = await pdf.embedFont(StandardFonts.TimesRoman);
   const sans = await pdf.embedFont(StandardFonts.Helvetica);
-  const ink = rgb(0.1, 0.09, 0.08);
-  const mute = rgb(0.43, 0.4, 0.37);
-  page.drawText("Stay Sutra", { x: 40, y: 548, size: 12, font: serif, color: ink });
-  page.drawText(inkText(card.city, 24), { x: 300, y: 548, size: 11, font: sans, color: mute });
-  page.drawText(inkText(card.house, 22), { x: 40, y: 490, size: 28, font: serif, color: ink });
-  page.drawText("LA RED", { x: 40, y: 430, size: 9, font: sans, color: mute });
-  page.drawText(inkText(card.wifi), { x: 40, y: 408, size: 16, font: sans, color: ink });
-  page.drawText(inkText(card.password), { x: 40, y: 386, size: 16, font: sans, color: ink });
-  page.drawText("LA SALIDA", { x: 40, y: 340, size: 9, font: sans, color: mute });
+  const ink = paint(tone.ink);
+  const mute = paint(tone.mute);
+  page.drawRectangle({ x: 0, y: 0, width: 419.53, height: 595.28, color: paint(tone.paper) });
+  page.drawRectangle({ x: 40, y: 540, width: 28, height: 1.2, color: paint(tone.rule) });
+  page.drawText("staysutra", { x: 40, y: 516, size: 12, font: serif, color: ink });
+  page.drawText(inkText(card.city, 24), { x: 280, y: 516, size: 11, font: sans, color: mute });
+  page.drawText(inkText(card.house, 22), { x: 40, y: 460, size: 28, font: serif, color: ink });
+  page.drawText("LA RED", { x: 40, y: 400, size: 9, font: sans, color: mute });
+  page.drawText(inkText(card.wifi), { x: 40, y: 378, size: 16, font: sans, color: ink });
+  page.drawText(inkText(card.password), { x: 40, y: 356, size: 16, font: sans, color: ink });
+  page.drawText("LA SALIDA", { x: 40, y: 310, size: 9, font: sans, color: mute });
   page.drawText("Antes de las 11. Luces apagadas. Llaves sobre la mesa.", {
     x: 40,
-    y: 320,
+    y: 290,
     size: 12,
     font: sans,
     color: ink,
   });
-  page.drawText("LA BASURA", { x: 40, y: 276, size: 9, font: sans, color: mute });
+  page.drawText("LA BASURA", { x: 40, y: 246, size: 9, font: sans, color: mute });
   page.drawText("Envases al amarillo. El resto al gris. El vidrio al verde.", {
     x: 40,
-    y: 256,
+    y: 226,
     size: 12,
     font: sans,
     color: ink,
   });
   return pdf.save();
+}
+
+function paint(hex: string) {
+  const n = hex.replace("#", "");
+  return rgb(
+    Number.parseInt(n.slice(0, 2), 16) / 255,
+    Number.parseInt(n.slice(2, 4), 16) / 255,
+    Number.parseInt(n.slice(4, 6), 16) / 255,
+  );
 }
 
 function splitName(recipient: string) {
@@ -140,7 +155,7 @@ function siteOrigin(fallback: string) {
 async function sendMail(to: string, subject: string, text: string) {
   const key = env("RESEND_API_KEY");
   if (!key) return "RESEND_API_KEY em falta";
-  const from = env("RESEND_FROM") ?? "Stay Sutra <onboarding@resend.dev>";
+  const from = env("RESEND_FROM") ?? "staysutra <onboarding@resend.dev>";
   const response = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {
@@ -161,7 +176,7 @@ function letter(input: FulfillInput) {
     .map((message) => `${message.title}\n${message.body(input.house, input.wifi, input.password)}`)
     .join("\n\n");
   return [
-    `Stay Sutra · ${input.id}`,
+    `staysutra · ${input.id}`,
     "",
     input.house,
     input.city,
@@ -181,6 +196,7 @@ async function gelatoDraft(input: FulfillInput, origin: string) {
     city: input.city,
     wifi: input.wifi,
     password: input.password,
+    look: input.look,
   });
   if (!token) return { id: null, note: "Não foi possível fechar o PDF." };
   const { firstName, lastName } = splitName(input.recipient);
@@ -241,7 +257,7 @@ export async function fulfill(input: FulfillInput): Promise<FulfillResult> {
 
   const customer = await sendMail(
     input.email,
-    `Stay Sutra · ${input.house}`,
+    `staysutra · ${input.house}`,
     letter(input),
   );
   if (customer) notes.push(customer);
