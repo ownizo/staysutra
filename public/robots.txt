@@ -5,3 +5,5 @@ Disallow: /pedido
 Disallow: /listo
 
 Sitemap: https://staysutra.com/sitemap.xml
+
+# https://staysutra.com/llms.txt

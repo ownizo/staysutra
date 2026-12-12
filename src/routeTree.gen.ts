@@ -17,6 +17,7 @@ import { Route as GuiasRouteImport } from './routes/guias'
 import { Route as ListoRouteImport } from './routes/listo'
 import { Route as PedidoRouteImport } from './routes/pedido'
 import { Route as PrivacidadRouteImport } from './routes/privacidad'
+import { Route as ApiMcpRouteImport } from './routes/api/mcp'
 import { Route as ApiStripeRouteImport } from './routes/api/stripe'
 import { Route as GuiasSlugRouteImport } from './routes/guias.$slug'
 import { Route as PiezaIdRouteImport } from './routes/pieza.$id'
@@ -62,6 +63,11 @@ const PrivacidadRoute = PrivacidadRouteImport.update({
   path: '/privacidad',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiMcpRoute = ApiMcpRouteImport.update({
+  id: '/api/mcp',
+  path: '/api/mcp',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiStripeRoute = ApiStripeRouteImport.update({
   id: '/api/stripe',
   path: '/api/stripe',
@@ -92,6 +98,7 @@ export interface FileRoutesByFullPath {
   '/listo': typeof ListoRoute
   '/pedido': typeof PedidoRoute
   '/privacidad': typeof PrivacidadRoute
+  '/api/mcp': typeof ApiMcpRoute
   '/api/stripe': typeof ApiStripeRoute
   '/guias/$slug': typeof GuiasSlugRoute
   '/pieza/$id': typeof PiezaIdRoute
@@ -106,6 +113,7 @@ export interface FileRoutesByTo {
   '/listo': typeof ListoRoute
   '/pedido': typeof PedidoRoute
   '/privacidad': typeof PrivacidadRoute
+  '/api/mcp': typeof ApiMcpRoute
   '/api/stripe': typeof ApiStripeRoute
   '/guias/$slug': typeof GuiasSlugRoute
   '/pieza/$id': typeof PiezaIdRoute
@@ -121,6 +129,7 @@ export interface FileRoutesById {
   '/listo': typeof ListoRoute
   '/pedido': typeof PedidoRoute
   '/privacidad': typeof PrivacidadRoute
+  '/api/mcp': typeof ApiMcpRoute
   '/api/stripe': typeof ApiStripeRoute
   '/guias/$slug': typeof GuiasSlugRoute
   '/pieza/$id': typeof PiezaIdRoute
@@ -137,6 +146,7 @@ export interface FileRouteTypes {
     | '/listo'
     | '/pedido'
     | '/privacidad'
+    | '/api/mcp'
     | '/api/stripe'
     | '/guias/$slug'
     | '/pieza/$id'
@@ -151,6 +161,7 @@ export interface FileRouteTypes {
     | '/listo'
     | '/pedido'
     | '/privacidad'
+    | '/api/mcp'
     | '/api/stripe'
     | '/guias/$slug'
     | '/pieza/$id'
@@ -165,6 +176,7 @@ export interface FileRouteTypes {
     | '/listo'
     | '/pedido'
     | '/privacidad'
+    | '/api/mcp'
     | '/api/stripe'
     | '/guias/$slug'
     | '/pieza/$id'
@@ -180,6 +192,7 @@ export interface RootRouteChildren {
   ListoRoute: typeof ListoRoute
   PedidoRoute: typeof PedidoRoute
   PrivacidadRoute: typeof PrivacidadRoute
+  ApiMcpRoute: typeof ApiMcpRoute
   ApiStripeRoute: typeof ApiStripeRoute
   PiezaIdRoute: typeof PiezaIdRoute
   ApiPrintTokenRoute: typeof ApiPrintTokenRoute
@@ -243,6 +256,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacidadRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/mcp': {
+      id: '/api/mcp'
+      path: '/api/mcp'
+      fullPath: '/api/mcp'
+      preLoaderRoute: typeof ApiMcpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/stripe': {
       id: '/api/stripe'
       path: '/api/stripe'
@@ -293,6 +313,7 @@ const rootRouteChildren: RootRouteChildren = {
   ListoRoute: ListoRoute,
   PedidoRoute: PedidoRoute,
   PrivacidadRoute: PrivacidadRoute,
+  ApiMcpRoute: ApiMcpRoute,
   ApiStripeRoute: ApiStripeRoute,
   PiezaIdRoute: PiezaIdRoute,
   ApiPrintTokenRoute: ApiPrintTokenRoute,

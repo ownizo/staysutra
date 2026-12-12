@@ -1,0 +1,56 @@
+# staysutra
+
+> Material de la casa para anfitriones de alquiler de corta duración en España. El PDF, la placa y el libro de visitas salen con el nombre de la casa ya escrito.
+
+Base URL: https://staysutra.com/
+
+El anfitrión no compone el archivo. Elige letra negra u oscura, paga, y el texto sale con el nombre de la casa, la red y la salida. El PDF y tres textos para el chat llegan por correo. La placa y el libro de visitas se envían solo a una dirección en España. Los precios llevan el IVA del 23 % incluido. Lo vende Ownizo Unipessoal Lda, Avenida do Atlântico 16, Escritório 5.07, 1990-019 Lisboa. info@staysutra.com.
+
+## Productos
+
+- [El libro](https://staysutra.com/pieza/libro): PDF, 9 €. La red, la salida y la basura, con el nombre de la casa.
+- [Acrílico](https://staysutra.com/pieza/acrilico): placa de 4 mm, 20 por 30 cm, 69 €. En la pared, dentro de España.
+- [Madera](https://staysutra.com/pieza/madera): contrachapado de abedul de 10 mm, 20 por 30 cm, 59 €. En la versión oscura la letra es la madera.
+- [Libro de visitas](https://staysutra.com/pieza/visitas): A5 con argolas, 48 páginas, 39 €. La tapa con el nombre de la casa.
+
+## Guías
+
+- [Qué poner en el libro de bienvenida](https://staysutra.com/guias/libro-bienvenida-airbnb): la red, la salida y la basura.
+- [La tarjeta del wifi](https://staysutra.com/guias/tarjeta-wifi): dónde dejarla.
+- [La basura](https://staysutra.com/guias/reciclaje-huesped): cómo explicarla en España.
+- [La hora de salida](https://staysutra.com/guias/hora-de-salida): una línea.
+- [Qué no escribir en el chat](https://staysutra.com/guias/que-no-escribir-en-el-chat): lo que va en la mesa, no en el mensaje.
+- [El libro o la hoja](https://staysutra.com/guias/libro-o-hoja): el teléfono y la mesa.
+- [Cuántas normas](https://staysutra.com/guias/cuantas-normas): las que se leen.
+- [Dónde dejar las llaves](https://staysutra.com/guias/donde-dejar-las-llaves): un sitio, no tres.
+- [El mensaje de llegada](https://staysutra.com/guias/mensaje-de-llegada): para pegar en Airbnb o Booking.
+- [El mensaje de la red](https://staysutra.com/guias/mensaje-de-la-red): el nombre y la contraseña.
+- [El mensaje de salida](https://staysutra.com/guias/mensaje-de-salida): la víspera.
+- [La contraseña](https://staysutra.com/guias/la-contrasena): para que entre a la primera.
+- [El nombre de la casa](https://staysutra.com/guias/nombre-de-la-casa): el de la reserva.
+- [El aire acondicionado](https://staysutra.com/guias/aire-acondicionado): solo si no se entiende solo.
+- [La calefacción](https://staysutra.com/guias/calefaccion): en invierno.
+- [El agua caliente](https://staysutra.com/guias/agua-caliente): lo que no es obvio.
+- [La lavadora](https://staysutra.com/guias/lavadora): en tres líneas.
+- [La cafetera](https://staysutra.com/guias/cafetera): si el botón no es el botón.
+- [El silencio](https://staysutra.com/guias/silencio): en un bloque de pisos.
+- [Dónde se puede fumar](https://staysutra.com/guias/fumar): una frase.
+- [Las fiestas](https://staysutra.com/guias/fiestas): en una frase.
+- [Las mascotas](https://staysutra.com/guias/mascotas): solo si hay algo que decir.
+- [El aparcamiento](https://staysutra.com/guias/aparcamiento): el último tramo.
+- [Cómo llegar](https://staysutra.com/guias/como-llegar): los últimos cincuenta metros.
+- [Qué dejar en la mesa](https://staysutra.com/guias/que-dejar-en-la-mesa): el libro y la placa.
+- [Las toallas](https://staysutra.com/guias/toallas): y la ropa de cama.
+- [La primera noche](https://staysutra.com/guias/primera-noche): lo que se rompe.
+- [Los comentarios](https://staysutra.com/guias/comentarios): lo que la reseña cuenta.
+- [Casa rural y piso](https://staysutra.com/guias/casa-rural-y-piso): no se explican igual.
+- [Lo que el libro no es](https://staysutra.com/guias/lo-que-el-libro-no-es): ni un folleto ni un contrato.
+
+## Legal
+
+- [Privacidad](https://staysutra.com/privacidad): qué datos se piden y para qué.
+- [Condiciones](https://staysutra.com/condiciones): precio, envío a España y devolución.
+
+## Para agentes
+
+- [MCP](https://staysutra.com/api/mcp): servidor remoto. Herramientas catalogo, pieza, guias y empresa. No cobra.
