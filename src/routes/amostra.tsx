@@ -17,10 +17,15 @@ export const Route = createFileRoute("/amostra")({
 function Amostra() {
   return (
     <main className="mx-auto max-w-3xl px-5 py-10">
-      <p className="font-serif text-3xl tracking-tight">Así sale</p>
+      <p className="font-serif text-3xl tracking-tight">Así llega a la casa</p>
       <p className="mt-3 max-w-md text-sm leading-relaxed text-mute">
-        Casa Alto, el ejemplo. Primero el libro. Después las tres hojas del pack.
+        Tres hojas A5. La red, la salida y la basura. El libro no se imprime: va en PDF.
       </p>
+      <img
+        src="/amostra/fisico.jpg"
+        alt="Las tres hojas impresas sobre la mesa"
+        className="mt-8 w-full"
+      />
       <a className="mt-4 inline-block text-sm underline" href="/amostra/libro.pdf">
         Abrir el PDF
       </a>
