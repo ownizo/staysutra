@@ -1,4 +1,5 @@
 import type { Lang } from "@/lib/copy";
+import { moreGuides } from "@/lib/guides-rest";
 
 export type Guide = {
   slug: string;
@@ -79,6 +80,7 @@ export const guides: Guide[] = [
       ],
     },
   },
+  ...moreGuides,
 ];
 
 export function guideBySlug(slug: string) {
