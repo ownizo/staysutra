@@ -43,7 +43,12 @@ type Dict = {
   email: string;
   address: string;
   addressHint: string;
+  recipient: string;
+  postcode: string;
+  phone: string;
+  postcodeBad: string;
   confirm: string;
+  sending: string;
   demo: string;
   required: string;
   emailBad: string;
@@ -53,6 +58,10 @@ type Dict = {
   book: string;
   messages: string;
   packNote: string;
+  gelatoOk: string;
+  gelatoBad: string;
+  mailOk: string;
+  mailBad: string;
   copy: string;
   copied: string;
   another: string;
@@ -99,24 +108,33 @@ const es: Dict = {
   checkout: "Escribir la casa",
   continue: "Seguir mirando",
   orderTitle: "Los datos de la casa",
-  orderLead: "Con esto se escribe el libro y se preparan los mensajes. En esta muestra no se cobra.",
+  orderLead: "El libro y los mensajes salen al correo. Si hay pack, la imprenta guarda un borrador y no imprime hasta que lo confirmes.",
   house: "Nombre de la casa",
   city: "Ciudad",
   wifi: "Nombre de la red",
   password: "Contraseña",
   email: "Correo",
   address: "Dirección de la vivienda",
-  addressHint: "Solo si el pedido lleva el pack impreso.",
+  addressHint: "Calle y número. Solo si el pedido lleva el pack.",
+  recipient: "Quien recibe",
+  postcode: "Código postal",
+  phone: "Teléfono",
+  postcodeBad: "El código postal español tiene 5 cifras.",
   confirm: "Confirmar el pedido",
-  demo: "No hay cargo. Al confirmar ves el libro ya compuesto.",
+  sending: "Enviando",
+  demo: "El anfitrión no paga aquí. El pack queda en borrador en la imprenta.",
   required: "Hace falta este dato.",
   emailBad: "El correo no parece válido.",
   doneKicker: "Pedido",
   doneTitle: "La casa ya está escrita.",
-  doneLead: "Esto es lo que recibe el huésped. En la tienda real, el PDF sale al correo y el pack lo imprime una gráfica en España.",
+  doneLead: "El libro está escrito. El correo sale si la clave de envío está puesta. El pack, si lo hay, es un borrador: no se imprime solo.",
   book: "El libro",
   messages: "Los mensajes",
   packNote: "El pack sale hacia",
+  gelatoOk: "Borrador en la imprenta",
+  gelatoBad: "La imprenta no aceptó el borrador",
+  mailOk: "Correo enviado",
+  mailBad: "El correo no salió",
   copy: "Copiar",
   copied: "Copiado",
   another: "Otro pedido",
@@ -208,24 +226,33 @@ const en: Dict = {
   checkout: "Write the house",
   continue: "Keep looking",
   orderTitle: "The house details",
-  orderLead: "This is what the book and the messages are written from. This preview does not charge you.",
+  orderLead: "The book and the messages go by email. If there is a pack, the printer keeps a draft and does not print until you confirm it.",
   house: "House name",
   city: "City",
   wifi: "Network name",
   password: "Password",
   email: "Email",
   address: "Address of the flat",
-  addressHint: "Only if the order includes the printed pack.",
+  addressHint: "Street and number. Only if the order includes the pack.",
+  recipient: "Who receives it",
+  postcode: "Postcode",
+  phone: "Phone",
+  postcodeBad: "A Spanish postcode has 5 digits.",
   confirm: "Confirm the order",
-  demo: "No charge. When you confirm, you see the book already set.",
+  sending: "Sending",
+  demo: "The host is not charged here. The pack stays as a draft at the printer.",
   required: "This is needed.",
   emailBad: "That email doesn't look valid.",
   doneKicker: "Order",
   doneTitle: "The house is already written.",
-  doneLead: "This is what the guest receives. In the real shop, the PDF goes to your inbox and a press in Spain prints the pack.",
+  doneLead: "The book is written. Email goes out when the sending key is set. A pack, if there is one, is a draft: it does not print on its own.",
   book: "The book",
   messages: "The messages",
   packNote: "The pack is addressed to",
+  gelatoOk: "Draft at the printer",
+  gelatoBad: "The printer did not accept the draft",
+  mailOk: "Email sent",
+  mailBad: "The email did not go out",
   copy: "Copy",
   copied: "Copied",
   another: "Another order",
