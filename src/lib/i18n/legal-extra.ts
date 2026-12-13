@@ -196,7 +196,7 @@ export const extraTerms: Partial<Record<Lang, Page>> = {
       h: "Was verkauft wird",
       p: [
         "Das Buch und die Nachrichten sind Texte mit dem Namen Ihrer Wohnung. Sie kommen per E-Mail, wenn die Zahlung gemacht ist. Der Preis steht auf der Seite, in der Währung des Lieferlands.",
-        "Die Platte ist 4 mm Acryl oder 10 mm Birken-Sperrholz, 20 mal 30 Zentimeter. Das Gästebuch ist ein A5 mit 48 Seiten. Der Versand geht nach Spanien, ins Vereinigte Königreich, nach Deutschland, Italien, in die Niederlande, nach Belgien, Polen oder Irland. Der Druckauftrag bleibt ein Entwurf, bis der Versand bestätigt wird.",
+        "Die Platte ist 4 mm Acryl oder 10 mm Birken-Sperrholz, 20 mal 30 Zentimeter. Das Gästebuch ist ein A5 mit 48 Seiten. Der Versand geht nach Spanien, ins Vereinigte Königreich, nach Deutschland, Italien, in die Niederlande, nach Belgien, Polen oder Irland. Die Zahlung schickt den Auftrag in den Druck.",
         "Es ist keine Anmeldung einer Ferienwohnung und keine Rechtsberatung.",
       ],
     },
@@ -208,7 +208,7 @@ export const extraTerms: Partial<Record<Lang, Page>> = {
       h: "Widerruf",
       p: [
         "Buch, Nachrichten und Platte werden für eine bestimmte Wohnung gemacht. Wenn der Text schon geschickt wurde oder die Platte in den Druck ging, gibt es keine Rückgabe: es ist eine personalisierte Ware.",
-        "Wenn die Platte noch ein Entwurf ist und nicht in den Druck ging, schreiben Sie an info@staysutra.com und sie wird storniert.",
+        "Wenn es noch nicht in den Druck ging, schreiben Sie an info@staysutra.com und es wird storniert.",
       ],
     },
     {
@@ -222,7 +222,7 @@ export const extraTerms: Partial<Record<Lang, Page>> = {
       h: "Cosa si vende",
       p: [
         "Il libro e i messaggi sono testi scritti con il nome della tua casa. Arrivano per email quando il pagamento è fatto. Il prezzo è quello della pagina, nella valuta del paese di spedizione.",
-        "La targa è acrilico da 4 mm o compensato di betulla da 10 mm, 20 per 30 centimetri. Il libro degli ospiti è un A5 di 48 pagine. Si spedisce in Spagna, Regno Unito, Germania, Italia, Paesi Bassi, Belgio, Polonia o Irlanda. L'ordine di stampa resta una bozza finché la spedizione non è confermata.",
+        "La targa è acrilico da 4 mm o compensato di betulla da 10 mm, 20 per 30 centimetri. Il libro degli ospiti è un A5 di 48 pagine. Si spedisce in Spagna, Regno Unito, Germania, Italia, Paesi Bassi, Belgio, Polonia o Irlanda. Il pagamento manda l'ordine in stampa.",
         "Non è una registrazione di casa vacanza e non è una consulenza legale.",
       ],
     },
@@ -234,7 +234,7 @@ export const extraTerms: Partial<Record<Lang, Page>> = {
       h: "Recesso",
       p: [
         "Libro, messaggi e targa sono fatti per una casa precisa. Quando il testo è già stato inviato, o la targa è andata in stampa, non si restituisce: è un bene personalizzato.",
-        "Se la targa è ancora una bozza e non è stata mandata in stampa, scrivi a info@staysutra.com e si annulla.",
+        "Se non è ancora andato in stampa, scrivi a info@staysutra.com e si annulla.",
       ],
     },
     {
@@ -248,7 +248,7 @@ export const extraTerms: Partial<Record<Lang, Page>> = {
       h: "Wat er verkocht wordt",
       p: [
         "Het boek en de berichten zijn teksten met de naam van uw huis. Ze komen per e-mail als de betaling gedaan is. De prijs op de pagina is wat u betaalt, in de munt van het land van verzending.",
-        "De plaat is 4 mm acryl of 10 mm berkentriplex, 20 bij 30 centimeter. Het gastenboek is een A5 van 48 pagina's. Verzending gaat naar Spanje, het Verenigd Koninkrijk, Duitsland, Italië, Nederland, België, Polen of Ierland. De drukorder blijft een concept tot de verzending bevestigd is.",
+        "De plaat is 4 mm acryl of 10 mm berkentriplex, 20 bij 30 centimeter. Het gastenboek is een A5 van 48 pagina's. Verzending gaat naar Spanje, het Verenigd Koninkrijk, Duitsland, Italië, Nederland, België, Polen of Ierland. De betaling stuurt de bestelling naar de druk.",
         "Het is geen registratie van een vakantiewoning en geen juridisch advies.",
       ],
     },
@@ -260,7 +260,7 @@ export const extraTerms: Partial<Record<Lang, Page>> = {
       h: "Herroeping",
       p: [
         "Boek, berichten en plaat worden voor één bepaald huis gemaakt. Als de tekst al verstuurd is, of de plaat al naar de druk ging, is terugsturen niet mogelijk: het is een gepersonaliseerd goed.",
-        "Als de plaat nog een concept is en niet naar de druk ging, schrijft u naar info@staysutra.com en hij wordt geannuleerd.",
+        "Als het nog niet naar de druk ging, schrijft u naar info@staysutra.com en het wordt geannuleerd.",
       ],
     },
     {
@@ -274,7 +274,7 @@ export const extraTerms: Partial<Record<Lang, Page>> = {
       h: "Co jest sprzedawane",
       p: [
         "Książka i wiadomości to teksty z nazwą domu. Przychodzą e-mailem, gdy płatność jest zrobiona. Cena na stronie jest ceną, w walucie kraju wysyłki.",
-        "Tabliczka to akryl 4 mm albo sklejka brzozowa 10 mm, 20 na 30 centymetrów. Księga gości to A5, 48 stron. Wysyłka idzie do Hiszpanii, Wielkiej Brytanii, Niemiec, Włoch, Holandii, Belgii, Polski albo Irlandii. Zlecenie druku zostaje szkicem, aż wysyłka zostanie potwierdzona.",
+        "Tabliczka to akryl 4 mm albo sklejka brzozowa 10 mm, 20 na 30 centymetrów. Księga gości to A5, 48 stron. Wysyłka idzie do Hiszpanii, Wielkiej Brytanii, Niemiec, Włoch, Holandii, Belgii, Polski albo Irlandii. Płatność wysyła zlecenie do druku.",
         "To nie jest zgłoszenie najmu krótkoterminowego i nie jest poradą prawną.",
       ],
     },
@@ -286,7 +286,7 @@ export const extraTerms: Partial<Record<Lang, Page>> = {
       h: "Odstąpienie",
       p: [
         "Książka, wiadomości i tabliczka powstają dla jednego domu. Gdy tekst już poszedł, albo tabliczka poszła do druku, zwrot nie przysługuje: to towar spersonalizowany.",
-        "Jeśli tabliczka jest nadal szkicem i nie poszła do druku, napisz na info@staysutra.com i zamówienie jest anulowane.",
+        "Jeśli jeszcze nie poszło do druku, napisz na info@staysutra.com i zamówienie jest anulowane.",
       ],
     },
     {
@@ -300,7 +300,7 @@ export const extraTerms: Partial<Record<Lang, Page>> = {
       h: "Ce qui est vendu",
       p: [
         "Le livre et les messages sont des textes écrits avec le nom de votre logement. Ils arrivent par e-mail une fois le paiement fait. Le prix affiché est le prix, dans la monnaie du pays d'envoi.",
-        "La plaque est en acrylique de 4 mm ou en contreplaqué de bouleau de 10 mm, 20 par 30 centimètres. Le livre d'or est un A5 de 48 pages. L'envoi va en Espagne, au Royaume-Uni, en Allemagne, en Italie, aux Pays-Bas, en Belgique, en Pologne ou en Irlande. La commande d'impression reste un brouillon jusqu'à confirmation de l'envoi.",
+        "La plaque est en acrylique de 4 mm ou en contreplaqué de bouleau de 10 mm, 20 par 30 centimètres. Le livre d'or est un A5 de 48 pages. L'envoi va en Espagne, au Royaume-Uni, en Allemagne, en Italie, aux Pays-Bas, en Belgique, en Pologne ou en Irlande. Le paiement envoie la commande à l'impression.",
         "Ce n'est pas une déclaration de meublé de tourisme et ce n'est pas un conseil juridique.",
       ],
     },
@@ -312,7 +312,7 @@ export const extraTerms: Partial<Record<Lang, Page>> = {
       h: "Rétractation",
       p: [
         "Le livre, les messages et la plaque sont faits pour un logement précis. Une fois le texte envoyé, ou la plaque partie à l'impression, il n'y a pas de retour : c'est un bien personnalisé.",
-        "Si la plaque est encore un brouillon et n'est pas partie à l'impression, écrivez à info@staysutra.com et elle est annulée.",
+        "Si ce n'est pas encore parti à l'impression, écrivez à info@staysutra.com et c'est annulé.",
       ],
     },
     {

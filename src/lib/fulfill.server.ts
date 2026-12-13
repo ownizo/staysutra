@@ -342,7 +342,7 @@ async function gelatoDraft(input: FulfillInput, origin: string) {
       "User-Agent": "staysutra",
     },
     body: JSON.stringify({
-      orderType: "draft",
+      orderType: "order",
       orderReferenceId: input.id,
       customerReferenceId: input.email,
       currency: "EUR",

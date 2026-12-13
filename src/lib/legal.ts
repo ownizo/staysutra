@@ -117,7 +117,7 @@ const terms: Partial<Record<Lang, { title: string; lead: string; blocks: LegalBl
         h: "Qué se vende",
         p: [
           "El libro y los mensajes son textos hechos con el nombre de tu casa. Llegan por correo cuando el pago está hecho. El PDF cuesta 9 €.",
-          "La placa es de acrílico de 4 mm o de contrachapado de abedul de 10 mm, 20 por 30 centímetros. El libro de visitas es un A5 de 48 páginas. Se envían a España, Reino Unido, Alemania, Italia, Países Bajos, Bélgica, Polonia o Irlanda. El pedido de imprenta queda en borrador hasta que se confirma el envío.",
+          "La placa es de acrílico de 4 mm o de contrachapado de abedul de 10 mm, 20 por 30 centímetros. El libro de visitas es un A5 de 48 páginas. Se envían a España, Reino Unido, Alemania, Italia, Países Bajos, Bélgica, Polonia o Irlanda. El pago manda el pedido a imprimir.",
           "No es un alta de vivienda turística ni un asesoramiento legal.",
         ],
       },
@@ -131,7 +131,7 @@ const terms: Partial<Record<Lang, { title: string; lead: string; blocks: LegalBl
         h: "Desistimiento",
         p: [
           "El libro, los mensajes y la placa se hacen para una casa concreta. Cuando el texto ya se ha enviado, o la placa ya ha pasado a impresión, no cabe devolverlo: es un bien personalizado.",
-          "Si la placa sigue en borrador y aún no se ha mandado a imprimir, escribe a info@staysutra.com y se cancela.",
+          "Si aún no ha pasado a impresión, escribe a info@staysutra.com y se cancela.",
         ],
       },
       {
@@ -157,7 +157,7 @@ const terms: Partial<Record<Lang, { title: string; lead: string; blocks: LegalBl
         h: "What is sold",
         p: [
           "The book and the messages are texts written with your house name. They arrive by email once the payment is done. The price on the page is what you pay, in the currency of the shipping country.",
-          "The plaque is 4 mm acrylic or 10 mm birch plywood, 20 by 30 centimetres. The guest book is an A5 of 48 pages. They ship to Spain, the United Kingdom, Germany, Italy, the Netherlands, Belgium, Poland or Ireland. The print order stays a draft until shipping is confirmed.",
+          "The plaque is 4 mm acrylic or 10 mm birch plywood, 20 by 30 centimetres. The guest book is an A5 of 48 pages. They ship to Spain, the United Kingdom, Germany, Italy, the Netherlands, Belgium, Poland or Ireland. Payment sends the order to print.",
           "It is not a tourist-dwelling registration and it is not legal advice.",
         ],
       },
@@ -169,7 +169,7 @@ const terms: Partial<Record<Lang, { title: string; lead: string; blocks: LegalBl
         h: "Withdrawal",
         p: [
           "The book, the messages and the plaque are made for one specific house. Once the text has been sent, or the plaque has gone to print, it cannot be returned: it is a personalised good.",
-          "If the plaque is still a draft and has not been sent to print, write to info@staysutra.com and it is cancelled.",
+          "If it has not yet gone to print, write to info@staysutra.com and it is cancelled.",
         ],
       },
       {
