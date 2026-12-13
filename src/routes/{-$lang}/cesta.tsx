@@ -1,15 +1,17 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Frame, useReadyShop } from "@/components/frame";
-import { formatEuro, pieceById } from "@/lib/catalog";
+import { CountrySelect, Frame, langParams, useLang, useReadyShop } from "@/components/frame";
+import { pieceById } from "@/lib/catalog";
 import { copy } from "@/lib/copy";
-import { cartTotal, useShop } from "@/lib/store";
+import { formatMoney, priceOf, shippingNote } from "@/lib/markets";
+import { cartTotal } from "@/lib/store";
 
-export const Route = createFileRoute("/cesta")({ component: Basket });
+export const Route = createFileRoute("/{-$lang}/cesta")({ component: Basket });
 
 function Basket() {
-  const { lang, lines, ready, setQty, remove } = useReadyShop();
+  const lang = useLang();
+  const { lines, ready, setQty, remove, country } = useReadyShop();
   const t = copy[lang];
-  const total = cartTotal(lines);
+  const total = cartTotal(lines, country);
 
   return (
     <Frame>
@@ -19,7 +21,12 @@ function Basket() {
           <div className="mt-10 border-t border-line pt-8">
             <p className="font-serif text-2xl">{t.empty}</p>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-mute">{t.emptyLead}</p>
-            <Link to="/" hash="piezas" className="mt-8 inline-flex min-h-11 items-center bg-olive px-5 text-sm text-paper">
+            <Link
+              to="/{-$lang}"
+              params={langParams(lang)}
+              hash="piezas"
+              className="mt-8 inline-flex min-h-11 items-center bg-olive px-5 text-sm text-paper"
+            >
               {t.browse}
             </Link>
           </div>
@@ -33,7 +40,7 @@ function Basket() {
                 return (
                   <li key={line.id} className="grid gap-4 py-6 sm:grid-cols-[1fr_auto] sm:items-center">
                     <div>
-                      <Link to="/pieza/$id" params={{ id: line.id }} className="font-serif text-2xl">
+                      <Link to="/{-$lang}/pieza/$id" params={{ ...langParams(lang), id: line.id }} className="font-serif text-2xl">
                         {text.name}
                       </Link>
                       <p className="mt-1 text-sm text-mute">{text.kicker}</p>
@@ -51,7 +58,7 @@ function Basket() {
                         />
                       </label>
                       <p className="min-w-20 font-serif text-xl tabular-nums">
-                        {formatEuro(piece.cents * line.qty, lang)}
+                        {formatMoney(priceOf(piece.id, country) * line.qty, country, lang)}
                       </p>
                       <button type="button" onClick={() => remove(line.id)} className="min-h-11 text-sm text-mute">
                         {t.remove}
@@ -61,15 +68,22 @@ function Basket() {
                 );
               })}
             </ul>
-            <div className="mt-8 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <p className="text-xs tracking-widest text-mute">{t.subtotal}</p>
-                <p className="mt-2 font-serif text-4xl tabular-nums">{formatEuro(total, lang)}</p>
-                <p className="mt-2 max-w-xs text-sm text-mute">{t.vat}</p>
+            <div className="mt-8 grid gap-6">
+              <CountrySelect lang={lang} />
+              <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                  <p className="text-xs tracking-widest text-mute">{t.subtotal}</p>
+                  <p className="mt-2 font-serif text-4xl tabular-nums">{formatMoney(total, country, lang)}</p>
+                  <p className="mt-2 max-w-xs text-sm text-mute">{shippingNote(country, lang)}</p>
+                </div>
+                <Link
+                  to="/{-$lang}/pedido"
+                  params={langParams(lang)}
+                  className="inline-flex min-h-11 items-center justify-center bg-olive px-5 text-sm text-paper"
+                >
+                  {t.checkout}
+                </Link>
               </div>
-              <Link to="/pedido" className="inline-flex min-h-11 items-center justify-center bg-olive px-5 text-sm text-paper">
-                {t.checkout}
-              </Link>
             </div>
           </>
         )}

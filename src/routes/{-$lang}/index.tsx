@@ -1,15 +1,30 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { HouseBook } from "@/components/book";
-import { Frame, useReadyShop } from "@/components/frame";
+import { Frame, langParams, useLang } from "@/components/frame";
 import { LookSwitch, useLookId } from "@/components/looks";
-import { formatEuro, pieces } from "@/lib/catalog";
+import { pieces } from "@/lib/catalog";
 import { copy } from "@/lib/copy";
+import { alternateLinks, formatMoney, isLang, priceOf } from "@/lib/markets";
 import { useShop } from "@/lib/store";
 
-export const Route = createFileRoute("/")({ component: Home });
+export const Route = createFileRoute("/{-$lang}/")({
+  head: ({ params }) => {
+    const lang = isLang(params.lang) ? params.lang : "es";
+    const t = copy[lang];
+    return {
+      meta: [
+        { title: `staysutra — ${t.heroTitle}` },
+        { name: "description", content: `${t.heroLead} ${t.heroNote}` },
+      ],
+      links: alternateLinks("/"),
+    };
+  },
+  component: Home,
+});
 
 function Home() {
-  const { lang } = useReadyShop();
+  const lang = useLang();
+  const country = useShop((s) => s.country);
   const add = useShop((s) => s.add);
   const t = copy[lang];
   const look = useLookId();
@@ -19,6 +34,11 @@ function Home() {
     wifi: t.sampleWifi,
     password: t.samplePass,
   };
+  const shots = [
+    { id: "acrilico" as const, light: "/placas/acrilico.jpg", dark: "/placas/acrilico-noche.jpg" },
+    { id: "madera" as const, light: "/placas/madera.jpg", dark: "/placas/madera-noche.jpg" },
+    { id: "visitas" as const, light: "/placas/visitas.jpg", dark: "/placas/visitas-noche.jpg" },
+  ];
 
   return (
     <Frame>
@@ -36,33 +56,17 @@ function Home() {
         </section>
 
         <section className="mx-auto grid max-w-5xl gap-8 px-5 pb-8 md:grid-cols-3">
-          <Link to="/pieza/$id" params={{ id: "acrilico" }}>
-            <img
-              src={look === "noche" ? "/placas/acrilico-noche.jpg" : "/placas/acrilico.jpg"}
-              alt="Placa de acrílico de 4 mm, sujeta a la pared con cuatro tornillos."
-              className="w-full"
-            />
-            <p className="mt-3 font-serif text-2xl">Acrílico</p>
-            <p className="text-sm text-mute">4 mm · en la pared</p>
-          </Link>
-          <Link to="/pieza/$id" params={{ id: "madera" }}>
-            <img
-              src={look === "noche" ? "/placas/madera-noche.jpg" : "/placas/madera.jpg"}
-              alt="Placa de contrachapado de abedul, con el canto de madera a la vista."
-              className="w-full"
-            />
-            <p className="mt-3 font-serif text-2xl">Madera</p>
-            <p className="text-sm text-mute">Abedul · el canto se ve</p>
-          </Link>
-          <Link to="/pieza/$id" params={{ id: "visitas" }}>
-            <img
-              src={look === "noche" ? "/placas/visitas-noche.jpg" : "/placas/visitas.jpg"}
-              alt="Libro de visitas A5, con la espiral de metal a la izquierda."
-              className="w-full"
-            />
-            <p className="mt-3 font-serif text-2xl">Libro de visitas</p>
-            <p className="text-sm text-mute">A5 · para escribir</p>
-          </Link>
+          {shots.map((shot) => (
+            <Link key={shot.id} to="/{-$lang}/pieza/$id" params={{ ...langParams(lang), id: shot.id }}>
+              <img
+                src={look === "noche" ? shot.dark : shot.light}
+                alt={t.piece[shot.id].name}
+                className="w-full"
+              />
+              <p className="mt-3 font-serif text-2xl">{t.piece[shot.id].name}</p>
+              <p className="text-sm text-mute">{t.piece[shot.id].kicker}</p>
+            </Link>
+          ))}
         </section>
 
         <section className="border-t border-line">
@@ -88,14 +92,20 @@ function Home() {
                   <li key={piece.id} className="grid gap-4 py-6 md:grid-cols-[4rem_1fr_auto] md:items-center">
                     <p className="text-xs tracking-widest text-mute">0{index + 1}</p>
                     <div>
-                      <Link to="/pieza/$id" params={{ id: piece.id }} className="font-serif text-3xl text-ink">
+                      <Link
+                        to="/{-$lang}/pieza/$id"
+                        params={{ ...langParams(lang), id: piece.id }}
+                        className="font-serif text-3xl text-ink"
+                      >
                         {text.name}
                       </Link>
                       <p className="mt-2 max-w-lg text-sm leading-relaxed text-mute">{text.summary}</p>
                       <p className="mt-1 text-xs tracking-widest text-mute">{text.kicker}</p>
                     </div>
                     <div className="flex items-center gap-4 md:flex-col md:items-end">
-                      <p className="font-serif text-2xl tabular-nums">{formatEuro(piece.cents, lang)}</p>
+                      <p className="font-serif text-2xl tabular-nums">
+                        {formatMoney(priceOf(piece.id, country), country, lang)}
+                      </p>
                       <button
                         type="button"
                         onClick={() => add(piece.id)}

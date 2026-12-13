@@ -1,10 +1,17 @@
 import type { Lang } from "@/lib/copy";
 import { moreGuides } from "@/lib/guides-rest";
+import { deGuides } from "@/lib/i18n/guides-de";
+import { frGuides } from "@/lib/i18n/guides-fr";
+import { itGuides } from "@/lib/i18n/guides-it";
+import { nlGuides } from "@/lib/i18n/guides-nl";
+import { plGuides } from "@/lib/i18n/guides-pl";
+
+export type GuideText = { title: string; description: string; paragraphs: string[] };
 
 export type Guide = {
   slug: string;
-  es: { title: string; description: string; paragraphs: string[] };
-  en: { title: string; description: string; paragraphs: string[] };
+  es: GuideText;
+  en: GuideText;
 };
 
 export const guides: Guide[] = [
@@ -87,6 +94,19 @@ export function guideBySlug(slug: string) {
   return guides.find((guide) => guide.slug === slug);
 }
 
+const extra: Partial<Record<Lang, Record<string, GuideText>>> = {};
+
+export function registerGuides(lang: Lang, texts: Record<string, GuideText>) {
+  extra[lang] = texts;
+}
+
+registerGuides("de", deGuides);
+registerGuides("it", itGuides);
+registerGuides("nl", nlGuides);
+registerGuides("pl", plGuides);
+registerGuides("fr", frGuides);
+
 export function guideText(guide: Guide, lang: Lang) {
-  return guide[lang];
+  if (lang === "es" || lang === "en") return guide[lang];
+  return extra[lang]?.[guide.slug] ?? guide.en;
 }

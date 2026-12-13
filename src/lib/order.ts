@@ -1,6 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
 import type { Line } from "@/lib/store";
 import type { LookId } from "@/lib/looks";
+import type { Lang } from "@/lib/copy";
+import type { Country } from "@/lib/markets";
 
 export type OrderRequest = {
   id: string;
@@ -17,6 +19,8 @@ export type OrderRequest = {
   total: number;
   origin: string;
   look: LookId;
+  lang: Lang;
+  country: Country;
 };
 
 export const startCheckout = createServerFn({ method: "POST" })

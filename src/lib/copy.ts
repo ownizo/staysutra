@@ -1,6 +1,6 @@
 import type { PieceId } from "@/lib/catalog";
 
-export type Lang = "es" | "en";
+export type Lang = "es" | "en" | "de" | "it" | "nl" | "pl" | "fr";
 
 type PieceCopy = {
   name: string;
@@ -76,6 +76,10 @@ type Dict = {
   departure: string;
   departureBody: string;
   footer: string;
+  guides: string;
+  privacy: string;
+  terms: string;
+  country: string;
   piece: Record<PieceId, PieceCopy>;
   messageSet: { title: string; body: (house: string, wifi: string, password: string) => string }[];
 };
@@ -85,8 +89,8 @@ const es: Dict = {
   pieces: "Las piezas",
   cart: "Cesta",
   heroTitle: "La casa se explica sola.",
-  heroLead: "El PDF a 9 €. La placa, en acrílico o en madera, a la vivienda.",
-  heroNote: "Para viviendas turísticas en España. No es un kit legal ni una licencia.",
+  heroLead: "El PDF. La placa, en acrílico o en madera, a la vivienda.",
+  heroNote: "Para viviendas turísticas. No es un kit legal ni una licencia.",
   howTitle: "Cómo sale",
   steps: [
     { n: "01", t: "Eliges", d: "Una pieza, o las tres." },
@@ -105,7 +109,7 @@ const es: Dict = {
   qty: "Cantidad",
   remove: "Quitar",
   subtotal: "Total",
-  vat: "IVA 23% incluido. La placa se envía dentro de España.",
+  vat: "El impuesto va incluido. El envío es al país del pedido.",
   checkout: "Escribir la casa",
   continue: "Seguir mirando",
   orderTitle: "Los datos de la casa",
@@ -150,6 +154,10 @@ const es: Dict = {
   departure: "La salida",
   departureBody: "Antes de las 11. Luces apagadas. Llaves sobre la mesa.",
   footer: "staysutra. Materiales de la casa, listos antes de que llegue el huésped.",
+  guides: "Guías",
+  privacy: "Privacidad",
+  terms: "Condiciones",
+  country: "País de envío",
   piece: {
     libro: {
       name: "El libro",
@@ -160,21 +168,21 @@ const es: Dict = {
     },
     acrilico: {
       name: "Acrílico",
-      kicker: "20×30 cm · 4 mm · España",
+      kicker: "20×30 cm · 4 mm",
       summary: "Una placa. La red, la salida y la basura, en la pared.",
-      body: "Acrílico de 4 mm, vertical, 20 por 30 centímetros. Letra negra sobre claro, o letra crema sobre oscuro. Se envía a la vivienda, dentro de España.",
+      body: "Acrílico de 4 mm, vertical, 20 por 30 centímetros. Letra negra sobre claro, o letra crema sobre oscuro. Se envía a la vivienda.",
       not: "No es una hoja de papel. No incluye extintor ni nada que exija una norma.",
     },
     madera: {
       name: "Madera",
-      kicker: "20×30 cm · abedul 10 mm · España",
+      kicker: "20×30 cm · abedul 10 mm",
       summary: "La misma placa, sobre contrachapado de abedul.",
       body: "Contraplacado de abedul, 20 por 30 centímetros, 10 mm. Con letra negra, el fondo es la madera. En la oscura, el fondo se imprime y la letra queda del color del abedul.",
       not: "El veteado cambia de una placa a otra. El texto no.",
     },
     visitas: {
       name: "Libro de visitas",
-      kicker: "A5 · 48 páginas · España",
+      kicker: "A5 · 48 páginas",
       summary: "La tapa con el nombre de la casa. Dentro, páginas para escribir.",
       body: "Wire-o, papel sin estucar para que el boli escriba. La tapa sigue la misma versión que la placa: letra negra o oscura. Las páginas de dentro se quedan claras.",
       not: "No es el libro en PDF. Este se queda en la mesa y se va llenando.",
@@ -204,8 +212,8 @@ const en: Dict = {
   pieces: "The pieces",
   cart: "Basket",
   heroTitle: "The house explains itself.",
-  heroLead: "The PDF at €9. The plaque, acrylic or wood, to the flat.",
-  heroNote: "For short-term rentals in Spain. Not a legal kit and not a licence.",
+  heroLead: "The PDF. The plaque, acrylic or wood, to the flat.",
+  heroNote: "For short-term rentals. Not a legal kit and not a licence.",
   howTitle: "How it leaves",
   steps: [
     { n: "01", t: "You choose", d: "One piece, or all three." },
@@ -224,7 +232,7 @@ const en: Dict = {
   qty: "Quantity",
   remove: "Remove",
   subtotal: "Total",
-  vat: "23% VAT included. The plaque ships within Spain.",
+  vat: "Tax is included. Shipping is to the country on the order.",
   checkout: "Write the house",
   continue: "Keep looking",
   orderTitle: "The house details",
@@ -269,6 +277,10 @@ const en: Dict = {
   departure: "Leaving",
   departureBody: "Before 11. Lights off. Keys on the table.",
   footer: "staysutra. House materials, ready before the guest arrives.",
+  guides: "Guides",
+  privacy: "Privacy",
+  terms: "Terms",
+  country: "Shipping country",
   piece: {
     libro: {
       name: "The book",
@@ -279,21 +291,21 @@ const en: Dict = {
     },
     acrilico: {
       name: "Acrylic",
-      kicker: "20×30 cm · 4 mm · Spain",
+      kicker: "20×30 cm · 4 mm",
       summary: "One plaque. The network, checkout and the bins, on the wall.",
-      body: "4 mm acrylic, vertical, 20 by 30 centimetres. Black letter on a light ground, or cream letter on dark. Sent to the flat, inside Spain.",
+      body: "4 mm acrylic, vertical, 20 by 30 centimetres. Black letter on a light ground, or cream letter on dark. Sent to the flat.",
       not: "Not a sheet of paper. No fire extinguisher and nothing that needs a regulation.",
     },
     madera: {
       name: "Wood",
-      kicker: "20×30 cm · 10 mm birch · Spain",
+      kicker: "20×30 cm · 10 mm birch",
       summary: "The same plaque, on birch plywood.",
       body: "Birch plywood, 20 by 30 centimetres, 10 mm. With black letter, the ground is the wood. On the dark version, the ground is printed and the letter stays the colour of the birch.",
       not: "The grain changes from one plaque to the next. The text does not.",
     },
     visitas: {
       name: "Guest book",
-      kicker: "A5 · 48 pages · Spain",
+      kicker: "A5 · 48 pages",
       summary: "The cover carries the house name. Inside, pages to write on.",
       body: "Wire-bound, uncoated paper so a pen works. The cover follows the same version as the plaque: black letter or dark. The inside pages stay light.",
       not: "Not the PDF book. This one stays on the table and fills up.",
@@ -318,6 +330,8 @@ const en: Dict = {
   ],
 };
 
-export const copy: Record<Lang, Dict> = { es, en };
+import { de, fr, it, nl, pl } from "@/lib/i18n/dict-extra";
+
+export const copy: Record<Lang, Dict> = { es, en, de, it, nl, pl, fr };
 
 export type Copy = Dict;

@@ -9,58 +9,30 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
 import { Route as AmostraRouteImport } from './routes/amostra'
-import { Route as CestaRouteImport } from './routes/cesta'
-import { Route as CondicionesRouteImport } from './routes/condiciones'
-import { Route as GuiasRouteImport } from './routes/guias'
-import { Route as ListoRouteImport } from './routes/listo'
-import { Route as PedidoRouteImport } from './routes/pedido'
-import { Route as PrivacidadRouteImport } from './routes/privacidad'
+import { Route as ApiGeoRouteImport } from './routes/api/geo'
 import { Route as ApiMcpRouteImport } from './routes/api/mcp'
 import { Route as ApiStripeRouteImport } from './routes/api/stripe'
-import { Route as GuiasSlugRouteImport } from './routes/guias.$slug'
-import { Route as PiezaIdRouteImport } from './routes/pieza.$id'
+import { Route as Char123LangChar125IndexRouteImport } from './routes/{-$lang}/index'
+import { Route as Char123LangChar125CestaRouteImport } from './routes/{-$lang}/cesta'
+import { Route as Char123LangChar125CondicionesRouteImport } from './routes/{-$lang}/condiciones'
+import { Route as Char123LangChar125GuiasRouteImport } from './routes/{-$lang}/guias'
+import { Route as Char123LangChar125ListoRouteImport } from './routes/{-$lang}/listo'
+import { Route as Char123LangChar125PedidoRouteImport } from './routes/{-$lang}/pedido'
+import { Route as Char123LangChar125PrivacidadRouteImport } from './routes/{-$lang}/privacidad'
 import { Route as ApiPrintTokenRouteImport } from './routes/api/print/$token'
+import { Route as Char123LangChar125GuiasIndexRouteImport } from './routes/{-$lang}/guias.index'
+import { Route as Char123LangChar125GuiasSlugRouteImport } from './routes/{-$lang}/guias.$slug'
+import { Route as Char123LangChar125PiezaIdRouteImport } from './routes/{-$lang}/pieza.$id'
 
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const AmostraRoute = AmostraRouteImport.update({
   id: '/amostra',
   path: '/amostra',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CestaRoute = CestaRouteImport.update({
-  id: '/cesta',
-  path: '/cesta',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CondicionesRoute = CondicionesRouteImport.update({
-  id: '/condiciones',
-  path: '/condiciones',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const GuiasRoute = GuiasRouteImport.update({
-  id: '/guias',
-  path: '/guias',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ListoRoute = ListoRouteImport.update({
-  id: '/listo',
-  path: '/listo',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PedidoRoute = PedidoRouteImport.update({
-  id: '/pedido',
-  path: '/pedido',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PrivacidadRoute = PrivacidadRouteImport.update({
-  id: '/privacidad',
-  path: '/privacidad',
+const ApiGeoRoute = ApiGeoRouteImport.update({
+  id: '/api/geo',
+  path: '/api/geo',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiMcpRoute = ApiMcpRouteImport.update({
@@ -73,140 +45,190 @@ const ApiStripeRoute = ApiStripeRouteImport.update({
   path: '/api/stripe',
   getParentRoute: () => rootRouteImport,
 } as any)
-const GuiasSlugRoute = GuiasSlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => GuiasRoute,
-} as any)
-const PiezaIdRoute = PiezaIdRouteImport.update({
-  id: '/pieza/$id',
-  path: '/pieza/$id',
+const Char123LangChar125IndexRoute = Char123LangChar125IndexRouteImport.update({
+  id: '/{-$lang}/',
+  path: '/{-$lang}/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Char123LangChar125CestaRoute = Char123LangChar125CestaRouteImport.update({
+  id: '/{-$lang}/cesta',
+  path: '/{-$lang}/cesta',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Char123LangChar125CondicionesRoute =
+  Char123LangChar125CondicionesRouteImport.update({
+    id: '/{-$lang}/condiciones',
+    path: '/{-$lang}/condiciones',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const Char123LangChar125GuiasRoute = Char123LangChar125GuiasRouteImport.update({
+  id: '/{-$lang}/guias',
+  path: '/{-$lang}/guias',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Char123LangChar125ListoRoute = Char123LangChar125ListoRouteImport.update({
+  id: '/{-$lang}/listo',
+  path: '/{-$lang}/listo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Char123LangChar125PedidoRoute =
+  Char123LangChar125PedidoRouteImport.update({
+    id: '/{-$lang}/pedido',
+    path: '/{-$lang}/pedido',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const Char123LangChar125PrivacidadRoute =
+  Char123LangChar125PrivacidadRouteImport.update({
+    id: '/{-$lang}/privacidad',
+    path: '/{-$lang}/privacidad',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPrintTokenRoute = ApiPrintTokenRouteImport.update({
   id: '/api/print/$token',
   path: '/api/print/$token',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Char123LangChar125GuiasIndexRoute =
+  Char123LangChar125GuiasIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => Char123LangChar125GuiasRoute,
+  } as any)
+const Char123LangChar125GuiasSlugRoute =
+  Char123LangChar125GuiasSlugRouteImport.update({
+    id: '/$slug',
+    path: '/$slug',
+    getParentRoute: () => Char123LangChar125GuiasRoute,
+  } as any)
+const Char123LangChar125PiezaIdRoute =
+  Char123LangChar125PiezaIdRouteImport.update({
+    id: '/{-$lang}/pieza/$id',
+    path: '/{-$lang}/pieza/$id',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
   '/amostra': typeof AmostraRoute
-  '/cesta': typeof CestaRoute
-  '/condiciones': typeof CondicionesRoute
-  '/guias': typeof GuiasRouteWithChildren
-  '/listo': typeof ListoRoute
-  '/pedido': typeof PedidoRoute
-  '/privacidad': typeof PrivacidadRoute
+  '/api/geo': typeof ApiGeoRoute
   '/api/mcp': typeof ApiMcpRoute
   '/api/stripe': typeof ApiStripeRoute
-  '/guias/$slug': typeof GuiasSlugRoute
-  '/pieza/$id': typeof PiezaIdRoute
+  '/{-$lang}/cesta': typeof Char123LangChar125CestaRoute
+  '/{-$lang}/condiciones': typeof Char123LangChar125CondicionesRoute
+  '/{-$lang}/guias': typeof Char123LangChar125GuiasRouteWithChildren
+  '/{-$lang}/listo': typeof Char123LangChar125ListoRoute
+  '/{-$lang}/pedido': typeof Char123LangChar125PedidoRoute
+  '/{-$lang}/privacidad': typeof Char123LangChar125PrivacidadRoute
+  '/{-$lang}/': typeof Char123LangChar125IndexRoute
   '/api/print/$token': typeof ApiPrintTokenRoute
+  '/{-$lang}/guias/$slug': typeof Char123LangChar125GuiasSlugRoute
+  '/{-$lang}/pieza/$id': typeof Char123LangChar125PiezaIdRoute
+  '/{-$lang}/guias/': typeof Char123LangChar125GuiasIndexRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
   '/amostra': typeof AmostraRoute
-  '/cesta': typeof CestaRoute
-  '/condiciones': typeof CondicionesRoute
-  '/guias': typeof GuiasRouteWithChildren
-  '/listo': typeof ListoRoute
-  '/pedido': typeof PedidoRoute
-  '/privacidad': typeof PrivacidadRoute
+  '/api/geo': typeof ApiGeoRoute
   '/api/mcp': typeof ApiMcpRoute
   '/api/stripe': typeof ApiStripeRoute
-  '/guias/$slug': typeof GuiasSlugRoute
-  '/pieza/$id': typeof PiezaIdRoute
+  '/{-$lang}/cesta': typeof Char123LangChar125CestaRoute
+  '/{-$lang}/condiciones': typeof Char123LangChar125CondicionesRoute
+  '/{-$lang}/listo': typeof Char123LangChar125ListoRoute
+  '/{-$lang}/pedido': typeof Char123LangChar125PedidoRoute
+  '/{-$lang}/privacidad': typeof Char123LangChar125PrivacidadRoute
+  '/{-$lang}': typeof Char123LangChar125IndexRoute
   '/api/print/$token': typeof ApiPrintTokenRoute
+  '/{-$lang}/guias/$slug': typeof Char123LangChar125GuiasSlugRoute
+  '/{-$lang}/pieza/$id': typeof Char123LangChar125PiezaIdRoute
+  '/{-$lang}/guias': typeof Char123LangChar125GuiasIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
   '/amostra': typeof AmostraRoute
-  '/cesta': typeof CestaRoute
-  '/condiciones': typeof CondicionesRoute
-  '/guias': typeof GuiasRouteWithChildren
-  '/listo': typeof ListoRoute
-  '/pedido': typeof PedidoRoute
-  '/privacidad': typeof PrivacidadRoute
+  '/api/geo': typeof ApiGeoRoute
   '/api/mcp': typeof ApiMcpRoute
   '/api/stripe': typeof ApiStripeRoute
-  '/guias/$slug': typeof GuiasSlugRoute
-  '/pieza/$id': typeof PiezaIdRoute
+  '/{-$lang}/cesta': typeof Char123LangChar125CestaRoute
+  '/{-$lang}/condiciones': typeof Char123LangChar125CondicionesRoute
+  '/{-$lang}/guias': typeof Char123LangChar125GuiasRouteWithChildren
+  '/{-$lang}/listo': typeof Char123LangChar125ListoRoute
+  '/{-$lang}/pedido': typeof Char123LangChar125PedidoRoute
+  '/{-$lang}/privacidad': typeof Char123LangChar125PrivacidadRoute
+  '/{-$lang}/': typeof Char123LangChar125IndexRoute
   '/api/print/$token': typeof ApiPrintTokenRoute
+  '/{-$lang}/guias/$slug': typeof Char123LangChar125GuiasSlugRoute
+  '/{-$lang}/pieza/$id': typeof Char123LangChar125PiezaIdRoute
+  '/{-$lang}/guias/': typeof Char123LangChar125GuiasIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    | '/'
     | '/amostra'
-    | '/cesta'
-    | '/condiciones'
-    | '/guias'
-    | '/listo'
-    | '/pedido'
-    | '/privacidad'
+    | '/api/geo'
     | '/api/mcp'
     | '/api/stripe'
-    | '/guias/$slug'
-    | '/pieza/$id'
+    | '/{-$lang}/cesta'
+    | '/{-$lang}/condiciones'
+    | '/{-$lang}/guias'
+    | '/{-$lang}/listo'
+    | '/{-$lang}/pedido'
+    | '/{-$lang}/privacidad'
+    | '/{-$lang}/'
     | '/api/print/$token'
+    | '/{-$lang}/guias/$slug'
+    | '/{-$lang}/pieza/$id'
+    | '/{-$lang}/guias/'
   fileRoutesByTo: FileRoutesByTo
   to:
-    | '/'
     | '/amostra'
-    | '/cesta'
-    | '/condiciones'
-    | '/guias'
-    | '/listo'
-    | '/pedido'
-    | '/privacidad'
+    | '/api/geo'
     | '/api/mcp'
     | '/api/stripe'
-    | '/guias/$slug'
-    | '/pieza/$id'
+    | '/{-$lang}/cesta'
+    | '/{-$lang}/condiciones'
+    | '/{-$lang}/listo'
+    | '/{-$lang}/pedido'
+    | '/{-$lang}/privacidad'
+    | '/{-$lang}'
     | '/api/print/$token'
+    | '/{-$lang}/guias/$slug'
+    | '/{-$lang}/pieza/$id'
+    | '/{-$lang}/guias'
   id:
     | '__root__'
-    | '/'
     | '/amostra'
-    | '/cesta'
-    | '/condiciones'
-    | '/guias'
-    | '/listo'
-    | '/pedido'
-    | '/privacidad'
+    | '/api/geo'
     | '/api/mcp'
     | '/api/stripe'
-    | '/guias/$slug'
-    | '/pieza/$id'
+    | '/{-$lang}/cesta'
+    | '/{-$lang}/condiciones'
+    | '/{-$lang}/guias'
+    | '/{-$lang}/listo'
+    | '/{-$lang}/pedido'
+    | '/{-$lang}/privacidad'
+    | '/{-$lang}/'
     | '/api/print/$token'
+    | '/{-$lang}/guias/$slug'
+    | '/{-$lang}/pieza/$id'
+    | '/{-$lang}/guias/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
   AmostraRoute: typeof AmostraRoute
-  CestaRoute: typeof CestaRoute
-  CondicionesRoute: typeof CondicionesRoute
-  GuiasRoute: typeof GuiasRouteWithChildren
-  ListoRoute: typeof ListoRoute
-  PedidoRoute: typeof PedidoRoute
-  PrivacidadRoute: typeof PrivacidadRoute
+  ApiGeoRoute: typeof ApiGeoRoute
   ApiMcpRoute: typeof ApiMcpRoute
   ApiStripeRoute: typeof ApiStripeRoute
-  PiezaIdRoute: typeof PiezaIdRoute
+  Char123LangChar125CestaRoute: typeof Char123LangChar125CestaRoute
+  Char123LangChar125CondicionesRoute: typeof Char123LangChar125CondicionesRoute
+  Char123LangChar125GuiasRoute: typeof Char123LangChar125GuiasRouteWithChildren
+  Char123LangChar125ListoRoute: typeof Char123LangChar125ListoRoute
+  Char123LangChar125PedidoRoute: typeof Char123LangChar125PedidoRoute
+  Char123LangChar125PrivacidadRoute: typeof Char123LangChar125PrivacidadRoute
+  Char123LangChar125IndexRoute: typeof Char123LangChar125IndexRoute
   ApiPrintTokenRoute: typeof ApiPrintTokenRoute
+  Char123LangChar125PiezaIdRoute: typeof Char123LangChar125PiezaIdRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/amostra': {
       id: '/amostra'
       path: '/amostra'
@@ -214,46 +236,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AmostraRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/cesta': {
-      id: '/cesta'
-      path: '/cesta'
-      fullPath: '/cesta'
-      preLoaderRoute: typeof CestaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/condiciones': {
-      id: '/condiciones'
-      path: '/condiciones'
-      fullPath: '/condiciones'
-      preLoaderRoute: typeof CondicionesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/guias': {
-      id: '/guias'
-      path: '/guias'
-      fullPath: '/guias'
-      preLoaderRoute: typeof GuiasRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/listo': {
-      id: '/listo'
-      path: '/listo'
-      fullPath: '/listo'
-      preLoaderRoute: typeof ListoRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/pedido': {
-      id: '/pedido'
-      path: '/pedido'
-      fullPath: '/pedido'
-      preLoaderRoute: typeof PedidoRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/privacidad': {
-      id: '/privacidad'
-      path: '/privacidad'
-      fullPath: '/privacidad'
-      preLoaderRoute: typeof PrivacidadRouteImport
+    '/api/geo': {
+      id: '/api/geo'
+      path: '/api/geo'
+      fullPath: '/api/geo'
+      preLoaderRoute: typeof ApiGeoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/mcp': {
@@ -270,18 +257,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiStripeRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/guias/$slug': {
-      id: '/guias/$slug'
-      path: '/$slug'
-      fullPath: '/guias/$slug'
-      preLoaderRoute: typeof GuiasSlugRouteImport
-      parentRoute: typeof GuiasRoute
+    '/{-$lang}/': {
+      id: '/{-$lang}/'
+      path: '/{-$lang}'
+      fullPath: '/{-$lang}/'
+      preLoaderRoute: typeof Char123LangChar125IndexRouteImport
+      parentRoute: typeof rootRouteImport
     }
-    '/pieza/$id': {
-      id: '/pieza/$id'
-      path: '/pieza/$id'
-      fullPath: '/pieza/$id'
-      preLoaderRoute: typeof PiezaIdRouteImport
+    '/{-$lang}/cesta': {
+      id: '/{-$lang}/cesta'
+      path: '/{-$lang}/cesta'
+      fullPath: '/{-$lang}/cesta'
+      preLoaderRoute: typeof Char123LangChar125CestaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/{-$lang}/condiciones': {
+      id: '/{-$lang}/condiciones'
+      path: '/{-$lang}/condiciones'
+      fullPath: '/{-$lang}/condiciones'
+      preLoaderRoute: typeof Char123LangChar125CondicionesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/{-$lang}/guias': {
+      id: '/{-$lang}/guias'
+      path: '/{-$lang}/guias'
+      fullPath: '/{-$lang}/guias'
+      preLoaderRoute: typeof Char123LangChar125GuiasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/{-$lang}/listo': {
+      id: '/{-$lang}/listo'
+      path: '/{-$lang}/listo'
+      fullPath: '/{-$lang}/listo'
+      preLoaderRoute: typeof Char123LangChar125ListoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/{-$lang}/pedido': {
+      id: '/{-$lang}/pedido'
+      path: '/{-$lang}/pedido'
+      fullPath: '/{-$lang}/pedido'
+      preLoaderRoute: typeof Char123LangChar125PedidoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/{-$lang}/privacidad': {
+      id: '/{-$lang}/privacidad'
+      path: '/{-$lang}/privacidad'
+      fullPath: '/{-$lang}/privacidad'
+      preLoaderRoute: typeof Char123LangChar125PrivacidadRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/print/$token': {
@@ -291,32 +313,60 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPrintTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/{-$lang}/guias/': {
+      id: '/{-$lang}/guias/'
+      path: '/'
+      fullPath: '/{-$lang}/guias/'
+      preLoaderRoute: typeof Char123LangChar125GuiasIndexRouteImport
+      parentRoute: typeof Char123LangChar125GuiasRoute
+    }
+    '/{-$lang}/guias/$slug': {
+      id: '/{-$lang}/guias/$slug'
+      path: '/$slug'
+      fullPath: '/{-$lang}/guias/$slug'
+      preLoaderRoute: typeof Char123LangChar125GuiasSlugRouteImport
+      parentRoute: typeof Char123LangChar125GuiasRoute
+    }
+    '/{-$lang}/pieza/$id': {
+      id: '/{-$lang}/pieza/$id'
+      path: '/{-$lang}/pieza/$id'
+      fullPath: '/{-$lang}/pieza/$id'
+      preLoaderRoute: typeof Char123LangChar125PiezaIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
-interface GuiasRouteChildren {
-  GuiasSlugRoute: typeof GuiasSlugRoute
+interface Char123LangChar125GuiasRouteChildren {
+  Char123LangChar125GuiasSlugRoute: typeof Char123LangChar125GuiasSlugRoute
+  Char123LangChar125GuiasIndexRoute: typeof Char123LangChar125GuiasIndexRoute
 }
 
-const GuiasRouteChildren: GuiasRouteChildren = {
-  GuiasSlugRoute: GuiasSlugRoute,
-}
+const Char123LangChar125GuiasRouteChildren: Char123LangChar125GuiasRouteChildren =
+  {
+    Char123LangChar125GuiasSlugRoute: Char123LangChar125GuiasSlugRoute,
+    Char123LangChar125GuiasIndexRoute: Char123LangChar125GuiasIndexRoute,
+  }
 
-const GuiasRouteWithChildren = GuiasRoute._addFileChildren(GuiasRouteChildren)
+const Char123LangChar125GuiasRouteWithChildren =
+  Char123LangChar125GuiasRoute._addFileChildren(
+    Char123LangChar125GuiasRouteChildren,
+  )
 
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
   AmostraRoute: AmostraRoute,
-  CestaRoute: CestaRoute,
-  CondicionesRoute: CondicionesRoute,
-  GuiasRoute: GuiasRouteWithChildren,
-  ListoRoute: ListoRoute,
-  PedidoRoute: PedidoRoute,
-  PrivacidadRoute: PrivacidadRoute,
+  ApiGeoRoute: ApiGeoRoute,
   ApiMcpRoute: ApiMcpRoute,
   ApiStripeRoute: ApiStripeRoute,
-  PiezaIdRoute: PiezaIdRoute,
+  Char123LangChar125CestaRoute: Char123LangChar125CestaRoute,
+  Char123LangChar125CondicionesRoute: Char123LangChar125CondicionesRoute,
+  Char123LangChar125GuiasRoute: Char123LangChar125GuiasRouteWithChildren,
+  Char123LangChar125ListoRoute: Char123LangChar125ListoRoute,
+  Char123LangChar125PedidoRoute: Char123LangChar125PedidoRoute,
+  Char123LangChar125PrivacidadRoute: Char123LangChar125PrivacidadRoute,
+  Char123LangChar125IndexRoute: Char123LangChar125IndexRoute,
   ApiPrintTokenRoute: ApiPrintTokenRoute,
+  Char123LangChar125PiezaIdRoute: Char123LangChar125PiezaIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

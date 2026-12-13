@@ -1,8 +1,8 @@
-import { Frame, useReadyShop } from "@/components/frame";
+import { Frame, useLang } from "@/components/frame";
 import { legalPage } from "@/lib/legal";
 
 export function LegalPage({ kind }: { kind: "privacy" | "terms" }) {
-  const { lang } = useReadyShop();
+  const lang = useLang();
   const page = legalPage(kind, lang);
   return (
     <Frame>

@@ -1,8 +1,12 @@
 import { createCipheriv, createDecipheriv, createHash, randomBytes } from "node:crypto";
-import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
+import { readFile } from "node:fs/promises";
+import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from "pdf-lib";
+import fontkit from "@pdf-lib/fontkit";
 import type { Line } from "@/lib/store";
 import { copy } from "@/lib/copy";
 import { lookById, type LookId } from "@/lib/looks";
+import type { Lang } from "@/lib/copy";
+import type { Country } from "@/lib/markets";
 
 export type PrintCard = {
   house: string;
@@ -10,6 +14,7 @@ export type PrintCard = {
   wifi: string;
   password: string;
   look?: LookId;
+  lang?: Lang;
   material?: "acrilico" | "madera" | "visitas";
 };
 
@@ -28,6 +33,8 @@ export type FulfillInput = {
   total: number;
   origin: string;
   look: LookId;
+  lang: Lang;
+  country: Country;
 };
 
 export type FulfillResult = {
@@ -36,8 +43,88 @@ export type FulfillResult = {
   mailNote: string | null;
 };
 
-function inkText(value: string, max = 48) {
-  return value.replace(/[^\u0000-\u00ff]/g, "").slice(0, max);
+function inkText(value: string, unicode: boolean, max = 90) {
+  const clean = value.replace(/[\u0000-\u001f]/g, "").trim();
+  const text = unicode ? clean : clean.replace(/[^\u0000-\u00ff]/g, "");
+  return text.slice(0, max);
+}
+
+const bookTitle: Record<Lang, string> = {
+  es: "Libro de visitas",
+  en: "Guest book",
+  de: "Gästebuch",
+  it: "Libro degli ospiti",
+  nl: "Gastenboek",
+  pl: "Księga gości",
+  fr: "Livre d'or",
+};
+
+let fontBytes: { sans: Uint8Array; serif: Uint8Array } | null = null;
+
+async function loadFonts() {
+  if (fontBytes) return fontBytes;
+  const load = async (name: string) => {
+    for (const path of [`${process.cwd()}/public/fonts/${name}`, `/workspace/public/fonts/${name}`]) {
+      try {
+        return new Uint8Array(await readFile(path));
+      } catch {
+        // The function bundle may not see public/. The site still serves the file.
+      }
+    }
+    const origin = env("URL") ?? "https://staysutra.com";
+    const response = await fetch(`${origin}/fonts/${name}`);
+    if (!response.ok) throw new Error(name);
+    return new Uint8Array(await response.arrayBuffer());
+  };
+  fontBytes = { sans: await load("DejaVuSans.ttf"), serif: await load("DejaVuSerif.ttf") };
+  return fontBytes;
+}
+
+async function embedFonts(pdf: PDFDocument) {
+  try {
+    const files = await loadFonts();
+    pdf.registerFontkit(fontkit);
+    return {
+      sans: await pdf.embedFont(files.sans, { subset: true }),
+      serif: await pdf.embedFont(files.serif, { subset: true }),
+      unicode: true,
+    };
+  } catch {
+    return {
+      sans: await pdf.embedFont(StandardFonts.Helvetica),
+      serif: await pdf.embedFont(StandardFonts.TimesRoman),
+      unicode: false,
+    };
+  }
+}
+
+function drawBlock(
+  page: PDFPage,
+  text: string,
+  x: number,
+  y: number,
+  size: number,
+  font: PDFFont,
+  color: ReturnType<typeof rgb>,
+  maxWidth: number,
+) {
+  const words = text.split(/\s+/).filter(Boolean);
+  let line = "";
+  let cursor = y;
+  const flush = (value: string) => {
+    page.drawText(value, { x, y: cursor, size, font, color });
+    cursor -= size + 4;
+  };
+  for (const word of words) {
+    const next = line ? `${line} ${word}` : word;
+    if (font.widthOfTextAtSize(next, size) > maxWidth && line) {
+      flush(line);
+      line = word;
+    } else {
+      line = next;
+    }
+  }
+  if (line) flush(line);
 }
 
 const PRODUCTS = {
@@ -95,6 +182,8 @@ export function openCard(token: string): PrintCard | null {
 
 export async function cardPdf(card: PrintCard) {
   const tone = lookById(card.look);
+  const lang = card.lang ?? "es";
+  const t = copy[lang];
   const wood = card.material === "madera";
   const darkWood = wood && card.look === "noche";
   const pdf = await PDFDocument.create();
@@ -102,44 +191,33 @@ export async function cardPdf(card: PrintCard) {
   const width = 200 * mm;
   const height = 300 * mm;
   const page = pdf.addPage([width, height]);
-  const serif = await pdf.embedFont(StandardFonts.TimesRoman);
-  const sans = await pdf.embedFont(StandardFonts.Helvetica);
+  const fonts = await embedFonts(pdf);
+  const say = (value: string, max = 90) => inkText(value, fonts.unicode, max);
   const ground = darkWood ? paint(tone.paper) : wood ? rgb(1, 1, 1) : paint(tone.paper);
   const ink = darkWood ? rgb(1, 1, 1) : wood ? paint("#1a1814") : paint(tone.ink);
   const mute = darkWood ? rgb(1, 1, 1) : wood ? paint("#1a1814") : paint(tone.mute);
   const rule = darkWood ? rgb(1, 1, 1) : wood ? paint("#1a1814") : paint(tone.rule);
   page.drawRectangle({ x: 0, y: 0, width, height, color: ground });
   page.drawRectangle({ x: 48, y: height - 70, width: 36, height: 1.4, color: rule });
-  page.drawText("staysutra", { x: 48, y: height - 100, size: 16, font: serif, color: ink });
-  page.drawText(inkText(card.city, 18), { x: width - 160, y: height - 98, size: 12, font: sans, color: mute });
-  page.drawText(inkText(card.house, 18), { x: 48, y: height - 170, size: 36, font: serif, color: ink });
-  page.drawText("LA RED", { x: 48, y: height - 230, size: 9, font: sans, color: mute });
-  page.drawText(inkText(card.wifi), { x: 48, y: height - 256, size: 18, font: sans, color: ink });
-  page.drawText(inkText(card.password), { x: 48, y: height - 280, size: 18, font: sans, color: ink });
-  page.drawText("LA SALIDA", { x: 48, y: height - 340, size: 9, font: sans, color: mute });
-  page.drawText("Antes de las 11. Luces apagadas. Llaves sobre la mesa.", {
-    x: 48,
-    y: height - 366,
-    size: 13,
-    font: sans,
-    color: ink,
-  });
-  page.drawText("LA BASURA", { x: 48, y: height - 426, size: 9, font: sans, color: mute });
-  page.drawText("Envases al amarillo. El resto al gris. El vidrio al verde.", {
-    x: 48,
-    y: height - 452,
-    size: 13,
-    font: sans,
-    color: ink,
-  });
+  page.drawText("staysutra", { x: 48, y: height - 100, size: 16, font: fonts.serif, color: ink });
+  page.drawText(say(card.city, 22), { x: width - 180, y: height - 98, size: 12, font: fonts.sans, color: mute });
+  page.drawText(say(card.house, 22), { x: 48, y: height - 170, size: 32, font: fonts.serif, color: ink });
+  page.drawText(say(t.network, 28), { x: 48, y: height - 230, size: 9, font: fonts.sans, color: mute });
+  page.drawText(say(card.wifi), { x: 48, y: height - 256, size: 18, font: fonts.sans, color: ink });
+  page.drawText(say(card.password), { x: 48, y: height - 280, size: 18, font: fonts.sans, color: ink });
+  page.drawText(say(t.departure, 28), { x: 48, y: height - 340, size: 9, font: fonts.sans, color: mute });
+  drawBlock(page, say(t.departureBody, 140), 48, height - 366, 13, fonts.sans, ink, width - 96);
+  page.drawText(say(t.waste, 28), { x: 48, y: height - 430, size: 9, font: fonts.sans, color: mute });
+  drawBlock(page, say(t.wasteBody, 160), 48, height - 456, 13, fonts.sans, ink, width - 96);
   return pdf.save();
 }
 
 export async function bookPdf(card: PrintCard) {
   const tone = lookById(card.look);
+  const lang = card.lang ?? "es";
   const pdf = await PDFDocument.create();
-  const serif = await pdf.embedFont(StandardFonts.TimesRoman);
-  const sans = await pdf.embedFont(StandardFonts.Helvetica);
+  const fonts = await embedFonts(pdf);
+  const say = (value: string, max = 90) => inkText(value, fonts.unicode, max);
   const width = 419.53;
   const height = 595.28;
   const paper = paint(tone.paper);
@@ -148,11 +226,11 @@ export async function bookPdf(card: PrintCard) {
   const cover = (back: boolean) => {
     const page = pdf.addPage([width, height]);
     page.drawRectangle({ x: 0, y: 0, width, height, color: paper });
-    page.drawText("staysutra", { x: 40, y: height - 56, size: 12, font: serif, color: ink });
+    page.drawText("staysutra", { x: 40, y: height - 56, size: 12, font: fonts.serif, color: ink });
     if (!back) {
-      page.drawText("Libro de visitas", { x: 40, y: height - 220, size: 11, font: sans, color: mute });
-      page.drawText(inkText(card.house, 18), { x: 40, y: height - 270, size: 32, font: serif, color: ink });
-      page.drawText(inkText(card.city, 18), { x: 40, y: height - 300, size: 12, font: sans, color: mute });
+      page.drawText(say(bookTitle[lang], 32), { x: 40, y: height - 220, size: 11, font: fonts.sans, color: mute });
+      page.drawText(say(card.house, 22), { x: 40, y: height - 270, size: 28, font: fonts.serif, color: ink });
+      page.drawText(say(card.city, 22), { x: 40, y: height - 300, size: 12, font: fonts.sans, color: mute });
     }
   };
   cover(false);
@@ -160,7 +238,7 @@ export async function bookPdf(card: PrintCard) {
     const page = pdf.addPage([width, height]);
     page.drawRectangle({ x: 0, y: 0, width, height, color: rgb(1, 1, 1) });
     if (index === 0) {
-      page.drawText(inkText(card.house, 22), { x: 40, y: height - 48, size: 14, font: serif, color: rgb(0.1, 0.1, 0.1) });
+      page.drawText(say(card.house, 28), { x: 40, y: height - 48, size: 14, font: fonts.serif, color: rgb(0.1, 0.1, 0.1) });
     }
     for (let y = 80; y < height - 70; y += 28) {
       page.drawLine({
@@ -224,20 +302,11 @@ async function sendMail(to: string, subject: string, text: string) {
 }
 
 function letter(input: FulfillInput) {
-  const messages = copy.es.messageSet
+  const t = copy[input.lang];
+  const messages = t.messageSet
     .map((message) => `${message.title}\n${message.body(input.house, input.wifi, input.password)}`)
     .join("\n\n");
-  return [
-    `staysutra · ${input.id}`,
-    "",
-    input.house,
-    input.city,
-    "",
-    `La red: ${input.wifi}`,
-    `Contraseña: ${input.password}`,
-    "",
-    messages,
-  ].join("\n");
+  return [`staysutra · ${input.id}`, "", input.house, input.city, "", `${t.network}: ${input.wifi}`, `${t.password}: ${input.password}`, "", messages].join("\n");
 }
 
 async function gelatoDraft(input: FulfillInput, origin: string) {
@@ -252,6 +321,7 @@ async function gelatoDraft(input: FulfillInput, origin: string) {
       wifi: input.wifi,
       password: input.password,
       look: input.look,
+      lang: input.lang,
       material: line.id,
     });
     if (!token) return { id: null, note: "Não foi possível fechar o PDF." };
@@ -284,7 +354,7 @@ async function gelatoDraft(input: FulfillInput, origin: string) {
         addressLine1: input.address,
         city: input.city,
         postCode: input.postcode,
-        country: "ES",
+        country: input.country,
         email: input.email,
         phone: input.phone || undefined,
       },

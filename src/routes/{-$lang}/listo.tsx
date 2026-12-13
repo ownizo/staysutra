@@ -1,12 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { HouseBook } from "@/components/book";
-import { Frame, useReadyShop } from "@/components/frame";
+import { Frame, langParams, useLang, useReadyShop } from "@/components/frame";
 import { copy } from "@/lib/copy";
 import { confirmCheckout } from "@/lib/order";
 import { needsAddress, useShop } from "@/lib/store";
 
-export const Route = createFileRoute("/listo")({
+export const Route = createFileRoute("/{-$lang}/listo")({
   validateSearch: (search: Record<string, unknown>) => ({
     session_id: typeof search.session_id === "string" ? search.session_id : "",
   }),
@@ -15,7 +15,8 @@ export const Route = createFileRoute("/listo")({
 
 function Done() {
   const { session_id } = Route.useSearch();
-  const { lang, order, ready } = useReadyShop();
+  const lang = useLang();
+  const { order, ready } = useReadyShop();
   const place = useShop((s) => s.place);
   const t = copy[lang];
   const [copied, setCopied] = useState<string | null>(null);
@@ -57,7 +58,7 @@ function Done() {
       <Frame>
         <main className="mx-auto max-w-xl px-5 py-12">
           <h1 className="font-serif text-4xl">{payError || t.empty}</h1>
-          <Link to="/" className="mt-8 inline-flex min-h-11 items-center underline">
+          <Link to="/{-$lang}" params={langParams(lang)} className="mt-8 inline-flex min-h-11 items-center underline">
             {t.browse}
           </Link>
         </main>
@@ -124,7 +125,7 @@ function Done() {
           })}
         </ul>
 
-        <Link to="/" className="mt-10 inline-flex min-h-11 items-center text-sm underline">
+        <Link to="/{-$lang}" params={langParams(lang)} className="mt-10 inline-flex min-h-11 items-center text-sm underline">
           {t.another}
         </Link>
       </main>

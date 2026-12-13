@@ -1,11 +1,13 @@
 import { looks, type LookId } from "@/lib/looks";
-import { useReadyShop } from "@/components/frame";
+import { useLang, useReadyShop } from "@/components/frame";
 
 export function LookSwitch() {
-  const { lang, look, setLook } = useReadyShop();
+  const lang = useLang();
+  const { look, setLook } = useReadyShop();
+  const label = lang === "es" ? "La versión" : lang === "de" ? "Die Fassung" : lang === "it" ? "La versione" : lang === "nl" ? "De versie" : lang === "pl" ? "Wersja" : lang === "fr" ? "La version" : "The version";
   return (
     <div className="mt-8">
-      <p className="text-xs tracking-widest text-mute">{lang === "es" ? "La versión" : "The version"}</p>
+      <p className="text-xs tracking-widest text-mute">{label}</p>
       <div className="mt-3 flex flex-wrap gap-2">
         {looks.map((item) => (
           <button
@@ -20,7 +22,7 @@ export function LookSwitch() {
               borderColor: look === item.id ? item.rule : item.line,
             }}
           >
-            {lang === "es" ? item.es : item.en}
+            {item[lang]}
           </button>
         ))}
       </div>

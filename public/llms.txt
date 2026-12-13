@@ -1,17 +1,19 @@
 # staysutra
 
-> Material de la casa para anfitriones de alquiler de corta duración en España. El PDF, la placa y el libro de visitas salen con el nombre de la casa ya escrito.
+> Material de la casa para anfitriones de alquiler de corta duración. El PDF, la placa y el libro de visitas salen con el nombre de la casa ya escrito.
 
 Base URL: https://staysutra.com/
 
-El anfitrión no compone el archivo. Elige letra negra u oscura, paga, y el texto sale con el nombre de la casa, la red y la salida. El PDF y tres textos para el chat llegan por correo. La placa y el libro de visitas se envían solo a una dirección en España. Los precios llevan el IVA del 23 % incluido. Lo vende Ownizo Unipessoal Lda, Avenida do Atlântico 16, Escritório 5.07, 1990-019 Lisboa. info@staysutra.com.
+El anfitrión no compone el archivo. Elige letra negra u oscura, elige el país de envío, paga, y el texto sale con el nombre de la casa, la red y la salida. El PDF y tres textos para el chat llegan por correo. La placa y el libro de visitas se envían a España, Reino Unido, Alemania, Italia, Países Bajos, Bélgica, Polonia o Irlanda. El precio va en euros, en libras en el Reino Unido y en eslotis en Polonia. El IVA del país de envío va incluido. Lo vende Ownizo Unipessoal Lda, Avenida do Atlântico 16, Escritório 5.07, 1990-019 Lisboa. info@staysutra.com.
+
+Idiomas: español en la raíz, inglés en /en, alemán en /de, italiano en /it, neerlandés en /nl, polaco en /pl, francés en /fr. Bélgica usa neerlandés o francés. La geolocalización elige el idioma la primera vez. El selector lo cambia.
 
 ## Productos
 
-- [El libro](https://staysutra.com/pieza/libro): PDF, 9 €. La red, la salida y la basura, con el nombre de la casa.
-- [Acrílico](https://staysutra.com/pieza/acrilico): placa de 4 mm, 20 por 30 cm, 69 €. En la pared, dentro de España.
-- [Madera](https://staysutra.com/pieza/madera): contrachapado de abedul de 10 mm, 20 por 30 cm, 59 €. En la versión oscura la letra es la madera.
-- [Libro de visitas](https://staysutra.com/pieza/visitas): A5 con argolas, 48 páginas, 39 €. La tapa con el nombre de la casa.
+- [El libro](https://staysutra.com/pieza/libro): PDF. La red, la salida y la basura, con el nombre de la casa. 9 €, 7,50 £ o 40 zł.
+- [Acrílico](https://staysutra.com/pieza/acrilico): placa de 4 mm, 20 por 30 cm. 69 €, 57,60 £ o 308 zł.
+- [Madera](https://staysutra.com/pieza/madera): contrachapado de abedul de 10 mm, 20 por 30 cm. En la versión oscura la letra es la madera. 59 €, 49,30 £ o 264 zł.
+- [Libro de visitas](https://staysutra.com/pieza/visitas): A5 con argolas, 48 páginas. La tapa con el nombre de la casa. 39 €, 32,60 £ o 174 zł.
 
 ## Guías
 
@@ -49,7 +51,7 @@ El anfitrión no compone el archivo. Elige letra negra u oscura, paga, y el text
 ## Legal
 
 - [Privacidad](https://staysutra.com/privacidad): qué datos se piden y para qué.
-- [Condiciones](https://staysutra.com/condiciones): precio, envío a España y devolución.
+- [Condiciones](https://staysutra.com/condiciones): precio, envío y devolución.
 
 ## Para agentes
 

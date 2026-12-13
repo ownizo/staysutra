@@ -1,9 +1,10 @@
 import type { Lang } from "@/lib/copy";
 import { company } from "@/lib/company";
+import { extraPrivacy, extraTerms } from "@/lib/i18n/legal-extra";
 
 export type LegalBlock = { h: string; p: string[] };
 
-const privacy: Record<Lang, { title: string; lead: string; blocks: LegalBlock[] }> = {
+const privacy: Partial<Record<Lang, { title: string; lead: string; blocks: LegalBlock[] }>> = {
   es: {
     title: "Privacidad",
     lead: "Qué datos guarda staysutra, para qué, y cómo pedir que se borren.",
@@ -32,7 +33,7 @@ const privacy: Record<Lang, { title: string; lead: string; blocks: LegalBlock[] 
       {
         h: "Quién más lo ve",
         p: [
-          "Stripe, para el pago. Gelato, para imprimir y enviar la placa dentro de España. Resend, para el correo del pedido. Netlify, que aloja el sitio.",
+          "Stripe, para el pago. Gelato, para imprimir y enviar la placa. Resend, para el correo del pedido. Netlify, que aloja el sitio.",
         ],
       },
       {
@@ -79,7 +80,7 @@ const privacy: Record<Lang, { title: string; lead: string; blocks: LegalBlock[] 
       {
         h: "Who else sees it",
         p: [
-          "Stripe, for payment. Gelato, to print and ship the plaque inside Spain. Resend, for the order email. Netlify, which hosts the site.",
+          "Stripe, for payment. Gelato, to print and ship the plaque. Resend, for the order email. Netlify, which hosts the site.",
         ],
       },
       {
@@ -100,7 +101,7 @@ const privacy: Record<Lang, { title: string; lead: string; blocks: LegalBlock[] 
   },
 };
 
-const terms: Record<Lang, { title: string; lead: string; blocks: LegalBlock[] }> = {
+const terms: Partial<Record<Lang, { title: string; lead: string; blocks: LegalBlock[] }>> = {
   es: {
     title: "Condiciones",
     lead: "Quién vende, qué se compra y qué pasa después del pago.",
@@ -116,14 +117,14 @@ const terms: Record<Lang, { title: string; lead: string; blocks: LegalBlock[] }>
         h: "Qué se vende",
         p: [
           "El libro y los mensajes son textos hechos con el nombre de tu casa. Llegan por correo cuando el pago está hecho. El PDF cuesta 9 €.",
-          "La placa es de acrílico de 4 mm o de contrachapado de abedul de 10 mm, 20 por 30 centímetros. El libro de visitas es un A5 de 48 páginas. Se envían a una dirección dentro de España. El pedido de imprenta queda en borrador hasta que se confirma el envío.",
+          "La placa es de acrílico de 4 mm o de contrachapado de abedul de 10 mm, 20 por 30 centímetros. El libro de visitas es un A5 de 48 páginas. Se envían a España, Reino Unido, Alemania, Italia, Países Bajos, Bélgica, Polonia o Irlanda. El pedido de imprenta queda en borrador hasta que se confirma el envío.",
           "No es un alta de vivienda turística ni un asesoramiento legal.",
         ],
       },
       {
         h: "Precio y pago",
         p: [
-          "Los precios están en euros e incluyen el IVA del 23%. El pago se hace en Stripe.",
+          "Los precios incluyen el IVA del país de envío. En euros, salvo el Reino Unido (libra) y Polonia (esloti). El pago se hace en Stripe.",
         ],
       },
       {
@@ -155,14 +156,14 @@ const terms: Record<Lang, { title: string; lead: string; blocks: LegalBlock[] }>
       {
         h: "What is sold",
         p: [
-          "The book and the messages are texts written with your house name. They arrive by email once the payment is done. The PDF is €9.",
-          "The plaque is 4 mm acrylic or 10 mm birch plywood, 20 by 30 centimetres. The guest book is an A5 of 48 pages. They ship to an address in Spain. The print order stays a draft until shipping is confirmed.",
+          "The book and the messages are texts written with your house name. They arrive by email once the payment is done. The price on the page is what you pay, in the currency of the shipping country.",
+          "The plaque is 4 mm acrylic or 10 mm birch plywood, 20 by 30 centimetres. The guest book is an A5 of 48 pages. They ship to Spain, the United Kingdom, Germany, Italy, the Netherlands, Belgium, Poland or Ireland. The print order stays a draft until shipping is confirmed.",
           "It is not a tourist-dwelling registration and it is not legal advice.",
         ],
       },
       {
         h: "Price and payment",
-        p: ["Prices are in euros and include 23% VAT. Payment is taken by Stripe."],
+        p: ["Prices include the VAT of the shipping country. Euros, except the United Kingdom (pounds) and Poland (zloty). Payment is taken by Stripe."],
       },
       {
         h: "Withdrawal",
@@ -182,5 +183,6 @@ const terms: Record<Lang, { title: string; lead: string; blocks: LegalBlock[] }>
 };
 
 export function legalPage(kind: "privacy" | "terms", lang: Lang) {
-  return kind === "privacy" ? privacy[lang] : terms[lang];
+  const table = kind === "privacy" ? { ...privacy, ...extraPrivacy } : { ...terms, ...extraTerms };
+  return table[lang] ?? table.en ?? table.es!;
 }

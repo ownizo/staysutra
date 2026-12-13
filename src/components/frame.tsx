@@ -1,8 +1,20 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useParams } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import { Wordmark } from "@/components/wordmark";
 import { copy, type Lang } from "@/lib/copy";
+import { isCountry, isLang, langLabel, langs, localizedPath, markets } from "@/lib/markets";
 import { cartCount, useShop } from "@/lib/store";
+
+export function useLang(): Lang {
+  const params = useParams({ strict: false });
+  const value = "lang" in params ? params.lang : undefined;
+  const raw = typeof value === "string" ? value : undefined;
+  return isLang(raw) ? raw : "es";
+}
+
+export function langParams(lang: Lang) {
+  return { lang: lang === "es" ? undefined : lang };
+}
 
 export function useReadyShop() {
   const shop = useShop();
@@ -14,24 +26,60 @@ export function useReadyShop() {
   return { ...shop, ready };
 }
 
+function remember(name: string, value: string) {
+  document.cookie = `staysutra_${name}=${value};path=/;max-age=31536000;SameSite=Lax`;
+}
+
+function remembered(name: string) {
+  const match = document.cookie.match(new RegExp(`(?:^|; )staysutra_${name}=([^;]+)`));
+  return match?.[1];
+}
+
 export function Frame({ children }: { children: ReactNode }) {
-  const { lang, setLang, lines, ready } = useReadyShop();
+  const lang = useLang();
+  const setLang = useShop((s) => s.setLang);
+  const { setCountry, lines, ready } = useReadyShop();
   const t = copy[lang];
   const count = ready ? cartCount(lines) : 0;
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    setLang(lang);
+    const countryCookie = remembered("country");
+    if (isCountry(countryCookie)) setCountry(countryCookie);
+    if (remembered("lang")) return;
+    if (lang !== "es") {
+      remember("lang", lang);
+      return;
+    }
+    void fetch("/api/geo")
+      .then((response) => response.json())
+      .then((data: { lang?: string; country?: string }) => {
+        if (isCountry(data.country) && !countryCookie) {
+          setCountry(data.country);
+          remember("country", data.country);
+        }
+        if (isLang(data.lang) && data.lang !== "es") {
+          remember("lang", data.lang);
+          window.location.replace(localizedPath(data.lang, window.location.pathname) + window.location.search);
+        }
+      })
+      .catch(() => undefined);
+  }, [lang, setCountry, setLang]);
 
   return (
     <div className="min-h-screen bg-paper text-ink">
       <header className="sticky top-0 z-10 border-b border-line bg-paper/95 backdrop-blur-sm">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-4">
-          <Link to="/" className="text-ink" aria-label={t.mark}>
+          <Link to="/{-$lang}" params={langParams(lang)} className="text-ink" aria-label={t.mark}>
             <Wordmark />
           </Link>
           <nav className="flex items-center gap-5 text-sm">
-            <LangSwitch lang={lang} setLang={setLang} />
-            <Link to="/" hash="piezas" className="hidden text-ink sm:inline">
+            <LangSwitch lang={lang} />
+            <Link to="/{-$lang}" params={langParams(lang)} hash="piezas" className="hidden text-ink sm:inline">
               {t.pieces}
             </Link>
-            <Link to="/cesta" className="min-h-11 inline-flex items-center gap-2 text-ink">
+            <Link to="/{-$lang}/cesta" params={langParams(lang)} className="min-h-11 inline-flex items-center gap-2 text-ink">
               {t.cart}
               <span className="tabular-nums text-mute">{count}</span>
             </Link>
@@ -43,9 +91,9 @@ export function Frame({ children }: { children: ReactNode }) {
         <div className="mx-auto flex max-w-5xl flex-col gap-3 px-5 py-8 text-sm text-mute sm:flex-row sm:items-end sm:justify-between">
           <p className="max-w-sm leading-relaxed">{t.footer}</p>
           <nav className="flex flex-wrap gap-x-4 gap-y-2">
-            <Link to="/guias">{lang === "es" ? "Guías" : "Guides"}</Link>
-            <Link to="/privacidad">{lang === "es" ? "Privacidad" : "Privacy"}</Link>
-            <Link to="/condiciones">{lang === "es" ? "Condiciones" : "Terms"}</Link>
+            <Link to="/{-$lang}/guias" params={langParams(lang)}>{t.guides}</Link>
+            <Link to="/{-$lang}/privacidad" params={langParams(lang)}>{t.privacy}</Link>
+            <Link to="/{-$lang}/condiciones" params={langParams(lang)}>{t.terms}</Link>
           </nav>
           <p className="font-serif text-ink">staysutra</p>
         </div>
@@ -54,28 +102,52 @@ export function Frame({ children }: { children: ReactNode }) {
   );
 }
 
-function LangSwitch({ lang, setLang }: { lang: Lang; setLang: (lang: Lang) => void }) {
+function LangSwitch({ lang }: { lang: Lang }) {
   return (
-    <div className="flex items-center gap-2 text-sm">
-      <button
-        type="button"
-        onClick={() => setLang("es")}
-        className={`min-h-11 px-1 ${lang === "es" ? "text-ink" : "text-mute"}`}
-        aria-pressed={lang === "es"}
+    <label className="min-h-11 inline-flex items-center">
+      <span className="sr-only">{langLabel[lang]}</span>
+      <select
+        value={lang}
+        onChange={(event) => {
+          const next = event.target.value;
+          if (!isLang(next)) return;
+          remember("lang", next);
+          window.location.assign(localizedPath(next, window.location.pathname) + window.location.search + window.location.hash);
+        }}
+        className="min-h-11 bg-paper text-sm text-ink"
       >
-        ES
-      </button>
-      <span className="text-stone" aria-hidden>
-        /
-      </span>
-      <button
-        type="button"
-        onClick={() => setLang("en")}
-        className={`min-h-11 px-1 ${lang === "en" ? "text-ink" : "text-mute"}`}
-        aria-pressed={lang === "en"}
+        {langs.map((item) => (
+          <option key={item} value={item}>
+            {langLabel[item]}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}
+
+export function CountrySelect({ lang }: { lang: Lang }) {
+  const country = useShop((s) => s.country);
+  const setCountry = useShop((s) => s.setCountry);
+  return (
+    <label className="grid gap-2 text-sm">
+      <span className="text-mute">{copy[lang].country}</span>
+      <select
+        value={country}
+        onChange={(event) => {
+          const next = event.target.value;
+          if (!isCountry(next)) return;
+          setCountry(next);
+          remember("country", next);
+        }}
+        className="min-h-11 border border-line bg-paper px-3 text-ink"
       >
-        EN
-      </button>
-    </div>
+        {markets.map((market) => (
+          <option key={market.country} value={market.country}>
+            {market.name[lang]}
+          </option>
+        ))}
+      </select>
+    </label>
   );
 }

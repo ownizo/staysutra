@@ -1,17 +1,10 @@
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
-import { pieceById } from "@/lib/catalog";
+import { pieceById, type PieceId } from "@/lib/catalog";
+import { copy } from "@/lib/copy";
+import { isLang, localizedPath, marketByCountry, priceOf, type Market } from "@/lib/markets";
 import { fulfill, type FulfillInput, type FulfillResult } from "@/lib/fulfill.server";
 import { lookById } from "@/lib/looks";
 import type { HouseOrder, Line } from "@/lib/store";
-
-const IVA_INCLUSIVE = "txr_1UGCZJHFqsWIut8WYdgbBNLt";
-
-const NAMES: Record<string, string> = {
-  libro: "El libro",
-  acrilico: "Acrílico 20×30",
-  madera: "Madera 20×30",
-  visitas: "Libro de visitas",
-};
 
 function env(name: string) {
   const value = process.env[name]?.trim();
@@ -61,46 +54,98 @@ async function stripe(
     payment_status?: string;
     metadata?: Record<string, string>;
     payment_intent?: string | { id: string; metadata?: Record<string, string> };
+    data?: { id: string; percentage: number; metadata?: Record<string, string> }[];
   };
   if (!response.ok) throw new Error(json.error?.message || `Stripe ${response.status}`);
   return json;
 }
 
-function priced(items: Line[]) {
-  const lines: { id: string; qty: number; cents: number }[] = [];
+function priced(items: Line[], country: string) {
+  const lines: { id: PieceId; qty: number; cents: number }[] = [];
   for (const line of items) {
     const piece = pieceById(line.id);
     if (!piece) throw new Error("Pieza desconocida");
     const qty = Math.max(1, Math.min(9, Math.floor(line.qty) || 1));
-    lines.push({ id: piece.id, qty, cents: piece.cents });
+    lines.push({ id: piece.id, qty, cents: priceOf(piece.id, country) });
   }
   if (lines.length === 0) throw new Error("La cesta está vacía");
   return lines;
 }
 
+const taxCache = new Map<string, string>();
+
+const taxName: Record<Market["country"], string> = {
+  ES: "IVA",
+  GB: "VAT",
+  DE: "MwSt.",
+  IT: "IVA",
+  NL: "btw",
+  BE: "TVA",
+  PL: "VAT",
+  IE: "VAT",
+};
+
+async function ensureTaxRate(market: Market) {
+  if (market.country === "ES") return market.taxRate;
+  const cached = taxCache.get(market.country);
+  if (cached) return cached;
+  const listed = await stripe("/tax_rates?active=true&inclusive=true&limit=100");
+  const found = listed.data?.find(
+    (rate) => rate.metadata?.country === market.country && Number(rate.percentage) === market.vat,
+  );
+  if (found?.id) {
+    taxCache.set(market.country, found.id);
+    return found.id;
+  }
+  const body = new URLSearchParams();
+  body.set("display_name", taxName[market.country]);
+  body.set("inclusive", "true");
+  body.set("percentage", String(market.vat));
+  body.set("country", market.country);
+  body.set("jurisdiction", market.country);
+  body.set("description", `staysutra ${market.country} ${market.vat}% included`);
+  body.set("metadata[country]", market.country);
+  body.set("metadata[vat]", String(market.vat));
+  const created = await stripe("/tax_rates", body);
+  if (!created.id) throw new Error("Stripe no creó el impuesto");
+  taxCache.set(market.country, created.id);
+  return created.id;
+}
+
 export async function beginCheckout(input: FulfillInput) {
   const origin = siteOrigin(input.origin);
   if (!origin) return { error: "Origem do site inválida." };
-  let lines: { id: string; qty: number; cents: number }[];
+  let lines: { id: PieceId; qty: number; cents: number }[];
   try {
-    lines = priced(input.items);
+    lines = priced(input.items, input.country);
   } catch (error) {
     return { error: error instanceof Error ? error.message : "Pedido inválido" };
   }
   if (!stripeKey()) return { error: "STRIPE_SECRET_KEY em falta" };
 
+  const market = marketByCountry(input.country);
+  let tax = market.taxRate;
+  try {
+    tax = await ensureTaxRate(market);
+  } catch {
+    tax = market.taxRate;
+  }
+  const speech = copy[input.lang];
   const body = new URLSearchParams();
   body.set("mode", "payment");
   body.set("customer_email", input.email);
-  body.set("success_url", `${origin}/listo?session_id={CHECKOUT_SESSION_ID}`);
-  body.set("cancel_url", `${origin}/pedido`);
+  body.set("success_url", `${origin}${localizedPath(input.lang, "/listo")}?session_id={CHECKOUT_SESSION_ID}`);
+  body.set("cancel_url", `${origin}${localizedPath(input.lang, "/pedido")}`);
   lines.forEach((line, index) => {
     body.set(`line_items[${index}][quantity]`, String(line.qty));
-    body.set(`line_items[${index}][price_data][currency]`, "eur");
+    body.set(`line_items[${index}][price_data][currency]`, market.currency.toLowerCase());
     body.set(`line_items[${index}][price_data][unit_amount]`, String(line.cents));
     body.set(`line_items[${index}][price_data][tax_behavior]`, "inclusive");
-    body.set(`line_items[${index}][tax_rates][0]`, IVA_INCLUSIVE);
-    body.set(`line_items[${index}][price_data][product_data][name]`, `${NAMES[line.id] ?? line.id} · ${lookById(input.look).es}`);
+    body.set(`line_items[${index}][tax_rates][0]`, tax);
+    body.set(
+      `line_items[${index}][price_data][product_data][name]`,
+      `${speech.piece[line.id].name} · ${lookById(input.look)[input.lang]}`,
+    );
   });
   const meta: Record<string, string> = {
     id: clip(input.id, 40),
@@ -116,6 +161,9 @@ export async function beginCheckout(input: FulfillInput) {
     items: lines.map((line) => `${line.id}:${line.qty}`).join(","),
     total: String(lines.reduce((sum, line) => sum + line.cents * line.qty, 0)),
     look: lookById(input.look).id,
+    country: market.country,
+    lang: input.lang,
+    currency: market.currency,
   };
   for (const [key, value] of Object.entries(meta)) body.set(`metadata[${key}]`, value);
 
@@ -152,6 +200,7 @@ function orderFrom(meta: Record<string, string>, result: FulfillResult): HouseOr
     gelatoNote: result.gelatoNote,
     mailNote: result.mailNote,
     look: lookById(meta.look).id,
+    country: marketByCountry(meta.country).country,
   };
 }
 
@@ -232,6 +281,8 @@ export async function finishCheckout(sessionId: string): Promise<{ order: HouseO
     total: Number(meta.total) || 0,
     origin: env("URL") ?? "https://staysutra.com",
     look: lookById(meta.look).id,
+    lang: isLang(meta.lang) ? meta.lang : "es",
+    country: marketByCountry(meta.country).country,
   };
   const result = await fulfill(input);
   try {

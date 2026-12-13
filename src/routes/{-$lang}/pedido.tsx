@@ -1,16 +1,19 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
-import { Frame, useReadyShop } from "@/components/frame";
+import { CountrySelect, Frame, langParams, useLang, useReadyShop } from "@/components/frame";
 import { LookSwitch } from "@/components/looks";
 import { copy } from "@/lib/copy";
+import { marketByCountry } from "@/lib/markets";
 import { startCheckout } from "@/lib/order";
 import { cartTotal, needsAddress } from "@/lib/store";
 
-export const Route = createFileRoute("/pedido")({ component: Checkout });
+export const Route = createFileRoute("/{-$lang}/pedido")({ component: Checkout });
 
 function Checkout() {
-  const { lang, lines, look, ready } = useReadyShop();
+  const lang = useLang();
+  const { lines, look, ready, country } = useReadyShop();
   const t = copy[lang];
+  const market = marketByCountry(country);
   const [house, setHouse] = useState("");
   const [city, setCity] = useState("");
   const [wifi, setWifi] = useState("");
@@ -38,8 +41,8 @@ function Checkout() {
       setError(t.required);
       return;
     }
-    if (ship && !/^\d{5}$/.test(postcode.trim())) {
-      setError(t.postcodeBad);
+    if (ship && !market.postcode.test(postcode.trim())) {
+      setError(market.postcodeHint[lang]);
       return;
     }
     setSending(true);
@@ -59,9 +62,11 @@ function Checkout() {
           postcode: postcode.trim(),
           phone: phone.trim(),
           items: lines,
-          total: cartTotal(lines),
+          total: cartTotal(lines, country),
           origin: window.location.origin,
           look,
+          lang,
+          country: market.country,
         },
       });
       if ("error" in result) {
@@ -81,7 +86,7 @@ function Checkout() {
       <Frame>
         <main className="mx-auto max-w-xl px-5 py-12">
           <h1 className="font-serif text-4xl">{t.empty}</h1>
-          <Link to="/" className="mt-8 inline-flex min-h-11 items-center text-sm text-ink underline">
+          <Link to="/{-$lang}" params={langParams(lang)} className="mt-8 inline-flex min-h-11 items-center text-sm text-ink underline">
             {t.browse}
           </Link>
         </main>
@@ -96,6 +101,7 @@ function Checkout() {
         <p className="mt-4 text-sm leading-relaxed text-mute">{t.orderLead}</p>
         <LookSwitch />
         <form onSubmit={(event) => void submit(event)} className="mt-10 grid gap-5">
+          <CountrySelect lang={lang} />
           <Field label={t.house} value={house} onChange={setHouse} />
           <Field label={t.city} value={city} onChange={setCity} />
           <Field label={t.wifi} value={wifi} onChange={setWifi} />
@@ -105,7 +111,7 @@ function Checkout() {
             <>
               <Field label={t.recipient} value={recipient} onChange={setRecipient} />
               <Field label={t.address} value={address} onChange={setAddress} hint={t.addressHint} />
-              <Field label={t.postcode} value={postcode} onChange={setPostcode} />
+              <Field label={t.postcode} value={postcode} onChange={setPostcode} hint={market.postcodeHint[lang]} />
               <Field label={t.phone} value={phone} onChange={setPhone} type="tel" optional />
             </>
           ) : null}

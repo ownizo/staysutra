@@ -1,9 +1,10 @@
-import { formatEuro, pieceById, pieces, type PieceId } from "@/lib/catalog";
+import { pieceById, pieces, type PieceId } from "@/lib/catalog";
 import { company } from "@/lib/company";
 import { copy } from "@/lib/copy";
-import { guideBySlug, guides } from "@/lib/guides";
+import { guideBySlug, guides, guideText } from "@/lib/guides";
 import { lookById, looks, type LookId } from "@/lib/looks";
-import type { Line } from "@/lib/store";
+import { formatMoney, isCountry, isLang, localizedPath, marketByCountry, markets, priceOf } from "@/lib/markets";
+import { cartTotal, type Line } from "@/lib/store";
 
 type Rpc = {
   jsonrpc?: string;
@@ -16,7 +17,7 @@ const tools = [
   {
     name: "catalogo",
     description:
-      "Lista los productos de staysutra, con precio en euros (IVA incluido), qué es cada uno y a dónde se envía.",
+      "Lista los productos de staysutra. El precio depende del país: EUR, GBP en el Reino Unido, PLN en Polonia. El IVA va incluido.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
   },
   {
@@ -34,12 +35,12 @@ const tools = [
   {
     name: "guias",
     description:
-      "Sin slug, la lista de guías. Con slug, el texto de esa guía. lang es es o en. Por defecto, es.",
+      "Sin slug, la lista de guías. Con slug, el texto. lang: es, en, de, it, nl, pl o fr.",
     inputSchema: {
       type: "object",
       properties: {
         slug: { type: "string" },
-        lang: { type: "string", enum: ["es", "en"] },
+        lang: { type: "string", enum: ["es", "en", "de", "it", "nl", "pl", "fr"] },
       },
       additionalProperties: false,
     },
@@ -52,7 +53,7 @@ const tools = [
   {
     name: "pagar",
     description:
-      "Crea un enlace de Stripe. No cobra. La persona abre el enlace y paga. Hace falta el email, la casa, la ciudad, la red y la contraseña. Si hay placa o libro de visitas, también el nombre, la dirección y el código postal de España.",
+      "Crea un enlace de Stripe. No cobra. La persona abre el enlace y paga. Hace falta el email, la casa, la ciudad, la red y la contraseña. Si hay placa o libro de visitas, también el nombre, la dirección y el código postal. country: ES, GB, DE, IT, NL, BE, PL o IE.",
     inputSchema: {
       type: "object",
       properties: {
@@ -75,6 +76,8 @@ const tools = [
         wifi: { type: "string" },
         password: { type: "string" },
         look: { type: "string", enum: ["papel", "noche"] },
+        country: { type: "string", enum: ["ES", "GB", "DE", "IT", "NL", "BE", "PL", "IE"] },
+        lang: { type: "string", enum: ["es", "en", "de", "it", "nl", "pl", "fr"] },
         recipient: { type: "string" },
         address: { type: "string" },
         postcode: { type: "string" },
@@ -104,9 +107,14 @@ function catalogo() {
     return {
       id: piece.id,
       name: page.name,
-      euros: formatEuro(piece.cents, "es"),
       digital: piece.digital,
       summary: page.summary,
+      prices: markets.map((market) => ({
+        country: market.country,
+        currency: market.currency,
+        vat: market.vat,
+        amount: formatMoney(priceOf(piece.id, market.country), market.country, "es"),
+      })),
       url: `https://staysutra.com/pieza/${piece.id}`,
     };
   });
@@ -119,31 +127,38 @@ function pieza(id: string) {
   return {
     id: piece.id,
     name: page.name,
-    euros: formatEuro(piece.cents, "es"),
-    iva: "23 % incluido",
+    prices: markets.map((market) => ({
+      country: market.country,
+      currency: market.currency,
+      vat: market.vat,
+      amount: formatMoney(priceOf(piece.id, market.country), market.country, "es"),
+    })),
     digital: piece.digital,
     body: page.body,
     not: page.not,
     versions: looks.map((look) => ({ id: look.id, name: look.es, note: look.note.es })),
-    ships: piece.digital ? "PDF y tres textos por correo" : "Solo a una dirección en España",
+    ships: piece.digital
+      ? "PDF y tres textos por correo"
+      : "España, Reino Unido, Alemania, Italia, Países Bajos, Bélgica, Polonia o Irlanda",
     url: `https://staysutra.com/pieza/${piece.id}`,
   };
 }
 
 function guias(args: Record<string, unknown>) {
-  const lang = args.lang === "en" ? "en" : "es";
+  const asked = typeof args.lang === "string" ? args.lang : "es";
+  const lang = isLang(asked) ? asked : "es";
   const slug = typeof args.slug === "string" ? args.slug : "";
   if (!slug) {
     return guides.map((guide) => ({
       slug: guide.slug,
-      title: guide[lang].title,
-      url: `https://staysutra.com/guias/${guide.slug}`,
+      title: guideText(guide, lang).title,
+      url: `https://staysutra.com${localizedPath(lang, `/guias/${guide.slug}`)}`,
     }));
   }
   const guide = guideBySlug(slug);
   if (!guide) return null;
-  const page = guide[lang];
-  return { slug, title: page.title, description: page.description, paragraphs: page.paragraphs };
+  const page = guideText(guide, lang);
+  return { slug, lang, title: page.title, description: page.description, paragraphs: page.paragraphs };
 }
 
 function field(args: Record<string, unknown>, key: string) {
@@ -173,8 +188,12 @@ async function pagar(args: Record<string, unknown>) {
   const recipient = field(args, "recipient");
   const address = field(args, "address");
   const postcode = field(args, "postcode");
-  if (physical && (!recipient || !address || !/^\d{5}$/.test(postcode))) {
-    return { error: "La placa y el libro de visitas necesitan nombre, dirección y código postal de España, de 5 cifras" };
+  const country = isCountry(field(args, "country")) ? field(args, "country") : "ES";
+  const market = marketByCountry(country);
+  const asked = field(args, "lang");
+  const lang = isLang(asked) ? asked : market.lang;
+  if (physical && (!recipient || !address || !market.postcode.test(postcode))) {
+    return { error: market.postcodeHint.es };
   }
   const look = lookById(field(args, "look")).id;
   const { beginCheckout } = await import("@/lib/stripe.server");
@@ -190,9 +209,11 @@ async function pagar(args: Record<string, unknown>) {
     postcode,
     phone: field(args, "phone"),
     items,
-    total: 0,
+    total: cartTotal(items, market.country),
     origin: "https://staysutra.com",
     look: look as LookId,
+    lang,
+    country: market.country,
   });
   if ("error" in result) return { error: result.error };
   return {
@@ -220,7 +241,7 @@ export async function handleMcp(body: Rpc): Promise<Response> {
       result: {
         protocolVersion: "2025-06-18",
         capabilities: { tools: { listChanged: false } },
-        serverInfo: { name: "staysutra", version: "1.0.1" },
+        serverInfo: { name: "staysutra", version: "1.1.0" },
       },
     });
   }
