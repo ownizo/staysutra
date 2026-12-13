@@ -3,9 +3,9 @@ import type { Lang } from "@/lib/copy";
 
 export const langs = ["es", "en", "de", "it", "nl", "pl", "fr"] as const;
 
-export type Currency = "EUR" | "GBP" | "PLN";
+export type Currency = "EUR" | "GBP" | "PLN" | "USD" | "CAD";
 
-export type Country = "ES" | "GB" | "DE" | "IT" | "NL" | "BE" | "PL" | "IE";
+export type Country = "ES" | "GB" | "DE" | "IT" | "NL" | "BE" | "PL" | "IE" | "US" | "CA";
 
 type Names = Record<Lang, string>;
 
@@ -27,11 +27,14 @@ const EUR = {
   visitas: 3900,
 } as const;
 
-/** ECB reference, 11 December 2026: 1 EUR = 0.835 GBP, 4.4675 PLN. Rounded to 10p / 1 zł. */
-const GBP = { libro: 750, acrilico: 5760, madera: 4930, visitas: 3260 } as const;
-const PLN = { libro: 4000, acrilico: 30800, madera: 26400, visitas: 17400 } as const;
+/** ECB, 11 December 2026: 1 EUR = 0.835 GBP, 4.4675 PLN, 1.082 USD, 1.5524 CAD. Whole units ending in 9. */
+const GBP = { libro: 900, acrilico: 6900, madera: 5900, visitas: 3900 } as const;
+const PLN = { libro: 3900, acrilico: 30900, madera: 26900, visitas: 17900 } as const;
+const USD = { libro: 900, acrilico: 6900, madera: 5900, visitas: 3900 } as const;
+/** The guest book ships to Canada from the US, so the postage is higher. */
+const CAD = { libro: 900, acrilico: 6900, madera: 5900, visitas: 11900 } as const;
 
-const priceTable: Record<Currency, Record<PieceId, number>> = { EUR, GBP, PLN };
+const priceTable: Record<Currency, Record<PieceId, number>> = { EUR, GBP, PLN, USD, CAD };
 
 const IVA = "txr_1UGCZJHFqsWIut8WYdgbBNLt";
 
@@ -182,6 +185,58 @@ export const markets: Market[] = [
       fr: "Un Eircode irlandais ressemble à D02 AF30.",
     }),
   },
+  {
+    country: "US",
+    currency: "USD",
+    vat: 0,
+    taxRate: "",
+    lang: "en",
+    name: {
+      es: "Estados Unidos",
+      en: "United States",
+      de: "Vereinigte Staaten",
+      it: "Stati Uniti",
+      nl: "Verenigde Staten",
+      pl: "Stany Zjednoczone",
+      fr: "États-Unis",
+    },
+    postcode: /^\d{5}(-\d{4})?$/,
+    postcodeHint: hint({
+      es: "El código de Estados Unidos tiene 5 cifras, como 10001.",
+      en: "A US ZIP code has 5 digits, like 10001.",
+      de: "Eine US-Postleitzahl hat 5 Ziffern, wie 10001.",
+      it: "Uno ZIP americano ha 5 cifre, come 10001.",
+      nl: "Een Amerikaanse postcode heeft 5 cijfers, zoals 10001.",
+      pl: "Amerykański kod ma 5 cyfr, jak 10001.",
+      fr: "Un code postal américain a 5 chiffres, comme 10001.",
+    }),
+  },
+  {
+    country: "CA",
+    currency: "CAD",
+    vat: 5,
+    taxRate: "",
+    lang: "en",
+    name: {
+      es: "Canadá",
+      en: "Canada",
+      de: "Kanada",
+      it: "Canada",
+      nl: "Canada",
+      pl: "Kanada",
+      fr: "Canada",
+    },
+    postcode: /^[ABCEGHJ-NPRSTVXY]\d[ABCEGHJ-NPRSTV-Z] ?\d[ABCEGHJ-NPRSTV-Z]\d$/i,
+    postcodeHint: hint({
+      es: "El código de Canadá es como M5V 2T6.",
+      en: "A Canadian postcode looks like M5V 2T6.",
+      de: "Eine kanadische Postleitzahl sieht aus wie M5V 2T6.",
+      it: "Un CAP canadese è come M5V 2T6.",
+      nl: "Een Canadese postcode ziet eruit als M5V 2T6.",
+      pl: "Kanadyjski kod wygląda jak M5V 2T6.",
+      fr: "Un code postal canadien ressemble à M5V 2T6.",
+    }),
+  },
 ];
 
 export function isLang(value: string | undefined | null): value is Lang {
@@ -216,6 +271,7 @@ export function formatMoney(cents: number, country: string | undefined | null, l
   return new Intl.NumberFormat(locale[lang], {
     style: "currency",
     currency: market.currency,
+    maximumFractionDigits: 0,
   }).format(cents / 100);
 }
 

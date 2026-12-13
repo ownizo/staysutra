@@ -133,6 +133,14 @@ const PRODUCTS = {
   visitas: "wire-o-multi-page-brochures_pf_a5_pt_90-gsm-uncoated_cl_4-4_bt_wire-o-left_cpt_300-gsm-uncoated_ver",
 } as const;
 
+const VISITAS_NORTH_AMERICA =
+  "wire-o-multi-page-brochures_pf_a5_pt_100-lb-text-uncoated_cl_4-4_bt_wire-o-left_cpt_130-lb-cover-uncoated_ver";
+
+function productUid(id: keyof typeof PRODUCTS, country: Country) {
+  if (id === "visitas" && (country === "US" || country === "CA")) return VISITAS_NORTH_AMERICA;
+  return PRODUCTS[id];
+}
+
 function env(name: string) {
   const value = process.env[name]?.trim();
   return value || undefined;
@@ -327,7 +335,7 @@ async function gelatoDraft(input: FulfillInput, origin: string) {
     if (!token) return { id: null, note: "Não foi possível fechar o PDF." };
     items.push({
       itemReferenceId: `${input.id}-${line.id}`,
-      productUid: PRODUCTS[line.id],
+      productUid: productUid(line.id, input.country),
       files: [{ type: "default", url: `${origin}/api/print/${token}` }],
       quantity: Math.max(1, Math.min(9, line.qty)),
       ...(line.id === "visitas" ? { pageCount: 48 } : {}),

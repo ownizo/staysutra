@@ -83,6 +83,8 @@ const taxName: Record<Market["country"], string> = {
   BE: "TVA",
   PL: "VAT",
   IE: "VAT",
+  US: "Tax",
+  CA: "GST",
 };
 
 async function ensureTaxRate(market: Market) {
@@ -124,11 +126,14 @@ export async function beginCheckout(input: FulfillInput) {
   if (!stripeKey()) return { error: "STRIPE_SECRET_KEY em falta" };
 
   const market = marketByCountry(input.country);
-  let tax = market.taxRate;
-  try {
-    tax = await ensureTaxRate(market);
-  } catch {
+  let tax = "";
+  if (market.vat > 0) {
     tax = market.taxRate;
+    try {
+      tax = await ensureTaxRate(market);
+    } catch {
+      tax = market.taxRate;
+    }
   }
   const speech = copy[input.lang];
   const body = new URLSearchParams();
@@ -141,7 +146,7 @@ export async function beginCheckout(input: FulfillInput) {
     body.set(`line_items[${index}][price_data][currency]`, market.currency.toLowerCase());
     body.set(`line_items[${index}][price_data][unit_amount]`, String(line.cents));
     body.set(`line_items[${index}][price_data][tax_behavior]`, "inclusive");
-    body.set(`line_items[${index}][tax_rates][0]`, tax);
+    if (tax) body.set(`line_items[${index}][tax_rates][0]`, tax);
     body.set(
       `line_items[${index}][price_data][product_data][name]`,
       `${speech.piece[line.id].name} · ${lookById(input.look)[input.lang]}`,

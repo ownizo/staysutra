@@ -196,13 +196,13 @@ export const extraTerms: Partial<Record<Lang, Page>> = {
       h: "Was verkauft wird",
       p: [
         "Das Buch und die Nachrichten sind Texte mit dem Namen Ihrer Wohnung. Sie kommen per E-Mail, wenn die Zahlung gemacht ist. Der Preis steht auf der Seite, in der Währung des Lieferlands.",
-        "Die Platte ist 4 mm Acryl oder 10 mm Birken-Sperrholz, 20 mal 30 Zentimeter. Das Gästebuch ist ein A5 mit 48 Seiten. Der Versand geht nach Spanien, ins Vereinigte Königreich, nach Deutschland, Italien, in die Niederlande, nach Belgien, Polen oder Irland. Die Zahlung schickt den Auftrag in den Druck.",
+        "Die Platte ist 4 mm Acryl oder 10 mm Birken-Sperrholz, 20 mal 30 Zentimeter. Das Gästebuch ist ein A5 mit 48 Seiten. Der Versand geht nach Spanien, ins Vereinigte Königreich, nach Deutschland, Italien, in die Niederlande, nach Belgien, Polen, Irland, in die Vereinigten Staaten oder nach Kanada. Die Zahlung schickt den Auftrag in den Druck.",
         "Es ist keine Anmeldung einer Ferienwohnung und keine Rechtsberatung.",
       ],
     },
     {
       h: "Preis und Zahlung",
-      p: ["Die Preise enthalten die Steuer des Lieferlands. Euro, außer im Vereinigten Königreich (Pfund) und in Polen (Złoty). Die Zahlung läuft über Stripe."],
+      p: ["Die Preise enthalten die Steuer des Lieferlands, wo es eine gibt. Euro, Pfund, Złoty, US-Dollar oder kanadischer Dollar, je nach Land. Die Zahlung läuft über Stripe."],
     },
     {
       h: "Widerruf",
@@ -222,13 +222,13 @@ export const extraTerms: Partial<Record<Lang, Page>> = {
       h: "Cosa si vende",
       p: [
         "Il libro e i messaggi sono testi scritti con il nome della tua casa. Arrivano per email quando il pagamento è fatto. Il prezzo è quello della pagina, nella valuta del paese di spedizione.",
-        "La targa è acrilico da 4 mm o compensato di betulla da 10 mm, 20 per 30 centimetri. Il libro degli ospiti è un A5 di 48 pagine. Si spedisce in Spagna, Regno Unito, Germania, Italia, Paesi Bassi, Belgio, Polonia o Irlanda. Il pagamento manda l'ordine in stampa.",
+        "La targa è acrilico da 4 mm o compensato di betulla da 10 mm, 20 per 30 centimetri. Il libro degli ospiti è un A5 di 48 pagine. Si spedisce in Spagna, Regno Unito, Germania, Italia, Paesi Bassi, Belgio, Polonia, Irlanda, Stati Uniti o Canada. Il pagamento manda l'ordine in stampa.",
         "Non è una registrazione di casa vacanza e non è una consulenza legale.",
       ],
     },
     {
       h: "Prezzo e pagamento",
-      p: ["I prezzi includono l'imposta del paese di spedizione. Euro, salvo il Regno Unito (sterlina) e la Polonia (złoty). Il pagamento passa da Stripe."],
+      p: ["I prezzi includono l'imposta del paese di spedizione, quando c'è. Euro, sterlina, złoty, dollaro o dollaro canadese, secondo il paese. Il pagamento passa da Stripe."],
     },
     {
       h: "Recesso",
@@ -248,13 +248,13 @@ export const extraTerms: Partial<Record<Lang, Page>> = {
       h: "Wat er verkocht wordt",
       p: [
         "Het boek en de berichten zijn teksten met de naam van uw huis. Ze komen per e-mail als de betaling gedaan is. De prijs op de pagina is wat u betaalt, in de munt van het land van verzending.",
-        "De plaat is 4 mm acryl of 10 mm berkentriplex, 20 bij 30 centimeter. Het gastenboek is een A5 van 48 pagina's. Verzending gaat naar Spanje, het Verenigd Koninkrijk, Duitsland, Italië, Nederland, België, Polen of Ierland. De betaling stuurt de bestelling naar de druk.",
+        "De plaat is 4 mm acryl of 10 mm berkentriplex, 20 bij 30 centimeter. Het gastenboek is een A5 van 48 pagina's. Verzending gaat naar Spanje, het Verenigd Koninkrijk, Duitsland, Italië, Nederland, België, Polen, Ierland, de Verenigde Staten of Canada. De betaling stuurt de bestelling naar de druk.",
         "Het is geen registratie van een vakantiewoning en geen juridisch advies.",
       ],
     },
     {
       h: "Prijs en betaling",
-      p: ["De prijzen zijn inclusief de belasting van het land van verzending. Euro, behalve het Verenigd Koninkrijk (pond) en Polen (złoty). De betaling loopt via Stripe."],
+      p: ["De prijzen zijn inclusief de belasting van het land van verzending, als die er is. Euro, pond, złoty, dollar of Canadese dollar, naargelang het land. De betaling loopt via Stripe."],
     },
     {
       h: "Herroeping",
@@ -274,13 +274,13 @@ export const extraTerms: Partial<Record<Lang, Page>> = {
       h: "Co jest sprzedawane",
       p: [
         "Książka i wiadomości to teksty z nazwą domu. Przychodzą e-mailem, gdy płatność jest zrobiona. Cena na stronie jest ceną, w walucie kraju wysyłki.",
-        "Tabliczka to akryl 4 mm albo sklejka brzozowa 10 mm, 20 na 30 centymetrów. Księga gości to A5, 48 stron. Wysyłka idzie do Hiszpanii, Wielkiej Brytanii, Niemiec, Włoch, Holandii, Belgii, Polski albo Irlandii. Płatność wysyła zlecenie do druku.",
+        "Tabliczka to akryl 4 mm albo sklejka brzozowa 10 mm, 20 na 30 centymetrów. Księga gości to A5, 48 stron. Wysyłka idzie do Hiszpanii, Wielkiej Brytanii, Niemiec, Włoch, Holandii, Belgii, Polski, Irlandii, Stanów Zjednoczonych albo Kanady. Płatność wysyła zlecenie do druku.",
         "To nie jest zgłoszenie najmu krótkoterminowego i nie jest poradą prawną.",
       ],
     },
     {
       h: "Cena i płatność",
-      p: ["Ceny zawierają podatek kraju wysyłki. Euro, poza Wielką Brytanią (funt) i Polską (złoty). Płatność idzie przez Stripe."],
+      p: ["Ceny zawierają podatek kraju wysyłki, jeśli jest. Euro, funt, złoty, dolar albo dolar kanadyjski, według kraju. Płatność idzie przez Stripe."],
     },
     {
       h: "Odstąpienie",
@@ -300,13 +300,13 @@ export const extraTerms: Partial<Record<Lang, Page>> = {
       h: "Ce qui est vendu",
       p: [
         "Le livre et les messages sont des textes écrits avec le nom de votre logement. Ils arrivent par e-mail une fois le paiement fait. Le prix affiché est le prix, dans la monnaie du pays d'envoi.",
-        "La plaque est en acrylique de 4 mm ou en contreplaqué de bouleau de 10 mm, 20 par 30 centimètres. Le livre d'or est un A5 de 48 pages. L'envoi va en Espagne, au Royaume-Uni, en Allemagne, en Italie, aux Pays-Bas, en Belgique, en Pologne ou en Irlande. Le paiement envoie la commande à l'impression.",
+        "La plaque est en acrylique de 4 mm ou en contreplaqué de bouleau de 10 mm, 20 par 30 centimètres. Le livre d'or est un A5 de 48 pages. L'envoi va en Espagne, au Royaume-Uni, en Allemagne, en Italie, aux Pays-Bas, en Belgique, en Pologne, en Irlande, aux États-Unis ou au Canada. Le paiement envoie la commande à l'impression.",
         "Ce n'est pas une déclaration de meublé de tourisme et ce n'est pas un conseil juridique.",
       ],
     },
     {
       h: "Prix et paiement",
-      p: ["Les prix incluent la taxe du pays d'envoi. Euros, sauf au Royaume-Uni (livre) et en Pologne (zloty). Le paiement passe par Stripe."],
+      p: ["Les prix incluent la taxe du pays d'envoi, quand il y en a une. Euro, livre, zloty, dollar ou dollar canadien, selon le pays. Le paiement passe par Stripe."],
     },
     {
       h: "Rétractation",

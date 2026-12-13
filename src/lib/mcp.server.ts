@@ -139,7 +139,7 @@ function pieza(id: string) {
     versions: looks.map((look) => ({ id: look.id, name: look.es, note: look.note.es })),
     ships: piece.digital
       ? "PDF y tres textos por correo"
-      : "España, Reino Unido, Alemania, Italia, Países Bajos, Bélgica, Polonia o Irlanda",
+      : "España, Reino Unido, Alemania, Italia, Países Bajos, Bélgica, Polonia, Irlanda, Estados Unidos o Canadá",
     url: `https://staysutra.com/pieza/${piece.id}`,
   };
 }

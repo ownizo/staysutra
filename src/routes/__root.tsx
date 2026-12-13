@@ -13,7 +13,7 @@ export const Route = createRootRoute({
       {
         name: "description",
         content:
-          "El PDF, la placa de acrílico o de madera, y el libro de visitas. España, Reino Unido, Alemania, Italia, Países Bajos, Bélgica, Polonia e Irlanda.",
+          "El PDF, la placa de acrílico o de madera, y el libro de visitas. España, Reino Unido, Alemania, Italia, Países Bajos, Bélgica, Polonia, Irlanda, Estados Unidos y Canadá.",
       },
       { name: "theme-color", content: "#F3EFE4" },
     ],

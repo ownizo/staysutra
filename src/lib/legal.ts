@@ -117,14 +117,14 @@ const terms: Partial<Record<Lang, { title: string; lead: string; blocks: LegalBl
         h: "Qué se vende",
         p: [
           "El libro y los mensajes son textos hechos con el nombre de tu casa. Llegan por correo cuando el pago está hecho. El PDF cuesta 9 €.",
-          "La placa es de acrílico de 4 mm o de contrachapado de abedul de 10 mm, 20 por 30 centímetros. El libro de visitas es un A5 de 48 páginas. Se envían a España, Reino Unido, Alemania, Italia, Países Bajos, Bélgica, Polonia o Irlanda. El pago manda el pedido a imprimir.",
+          "La placa es de acrílico de 4 mm o de contrachapado de abedul de 10 mm, 20 por 30 centímetros. El libro de visitas es un A5 de 48 páginas. Se envían a España, Reino Unido, Alemania, Italia, Países Bajos, Bélgica, Polonia, Irlanda, Estados Unidos o Canadá. El pago manda el pedido a imprimir.",
           "No es un alta de vivienda turística ni un asesoramiento legal.",
         ],
       },
       {
         h: "Precio y pago",
         p: [
-          "Los precios incluyen el IVA del país de envío. En euros, salvo el Reino Unido (libra) y Polonia (esloti). El pago se hace en Stripe.",
+          "Los precios incluyen el impuesto del país de envío, cuando lo hay. Euro, libra, esloti, dólar o dólar canadiense, según el país. El pago se hace en Stripe.",
         ],
       },
       {
@@ -157,13 +157,13 @@ const terms: Partial<Record<Lang, { title: string; lead: string; blocks: LegalBl
         h: "What is sold",
         p: [
           "The book and the messages are texts written with your house name. They arrive by email once the payment is done. The price on the page is what you pay, in the currency of the shipping country.",
-          "The plaque is 4 mm acrylic or 10 mm birch plywood, 20 by 30 centimetres. The guest book is an A5 of 48 pages. They ship to Spain, the United Kingdom, Germany, Italy, the Netherlands, Belgium, Poland or Ireland. Payment sends the order to print.",
+          "The plaque is 4 mm acrylic or 10 mm birch plywood, 20 by 30 centimetres. The guest book is an A5 of 48 pages. They ship to Spain, the United Kingdom, Germany, Italy, the Netherlands, Belgium, Poland, Ireland, the United States or Canada. Payment sends the order to print.",
           "It is not a tourist-dwelling registration and it is not legal advice.",
         ],
       },
       {
         h: "Price and payment",
-        p: ["Prices include the VAT of the shipping country. Euros, except the United Kingdom (pounds) and Poland (zloty). Payment is taken by Stripe."],
+        p: ["Prices include the shipping country's tax, where there is one. Euro, pound, zloty, US dollar or Canadian dollar, depending on the country. Payment is taken by Stripe."],
       },
       {
         h: "Withdrawal",
